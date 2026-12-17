@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Insulina no diabetes gestacional</title>
-<meta name="description" content="Para médicos: dose inicial, ajuste e fluxograma de insulina no diabetes gestacional, com base na Diretriz SBD 2026."><meta property="og:title" content="Insulina no diabetes gestacional"><meta property="og:description" content="Para médicos: dose inicial, ajuste e fluxograma, com base na Diretriz SBD 2026."><meta property="og:type" content="website"><meta property="og:url" content="https://linharessolucoesdigitais-sys.github.io/insulina-dmg/"><meta property="og:locale" content="pt_BR"><link rel="icon" href="data:,">
+<meta name="description" content="Para médicos: dose inicial, ajuste pela foto do controle e fluxograma de insulina no diabetes gestacional, com base na Diretriz SBD 2026."><meta property="og:title" content="Insulina no diabetes gestacional"><meta property="og:description" content="Para médicos: dose inicial, ajuste pela foto e fluxograma, com base na Diretriz SBD 2026."><meta property="og:type" content="website"><meta property="og:url" content="https://linharessolucoesdigitais-sys.github.io/insulina-dmg/"><meta property="og:locale" content="pt_BR"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f17);--ink:light-dark(#24131e,#f6e9f0);--mut:light-dark(#6a5462,#c7aebc);--band:light-dark(#6a2350,#3d1230);--soft:light-dark(#f8ecf3,#2c1825);--line:light-dark(#dcc6d2,#553446);--ac:light-dark(#6a2350,#f0a9d0);--hi:light-dark(#b3261e,#ff9c92);--hib:light-dark(#fde5e2,#4d1c1a);--lo:light-dark(#14538f,#9cc9ff);--lob:light-dark(#e0eefb,#14314f);--ok:light-dark(#22643d,#93d7ab);--amb:light-dark(#fff0c2,#4e3c0c)}
@@ -27,6 +27,10 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 #doses td{padding:4px}#doses input{min-width:62px;padding:6px;text-align:center}
 #grade .hi{background:var(--hib);color:var(--hi);font-weight:700}#grade .lo{background:var(--lob);color:var(--lo);font-weight:700}#grade .inc{background:var(--amb);outline:2px solid #c98a00}
 .foto{display:grid;gap:8px;margin:10px 0}.foto canvas{width:100%;max-height:560px;object-fit:contain;background:var(--soft);border-radius:8px}
+.foto .quadro{position:relative}.foto .quadro>canvas:first-child{max-height:none;display:block}.alca{position:absolute;width:46px;height:46px;min-height:0;padding:0;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #d6007f;background:#ffffff59;touch-action:none;cursor:grab}.alca::after{content:"";position:absolute;inset:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#d6007f}
+.foto canvas.lupa{position:absolute;top:8px;width:120px;height:120px;border-radius:50%;border:3px solid #d6007f;pointer-events:none;z-index:2}.foto canvas.lupa[hidden]{display:none}.folha{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0}.folha[hidden]{display:none}.folha .g{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:0 10px}
+#grade.rec input{width:72px}#grade.rec img{display:block;width:72px;height:42px;object-fit:contain;margin:0 auto 2px;background:#fff;border-radius:4px}tr[hidden]{display:none}
+details{margin-top:2px}summary{cursor:pointer;font-weight:700;color:var(--ac);padding:8px 0}.cr{margin:0;padding-left:20px}.cr li{margin-bottom:9px}.cr b{font-size:15px!important;font-weight:600}.cr span,.cr small{display:block}.cr small{color:var(--mut);font-size:13px}.dr p{margin:0 0 4px}
 .dr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:14px 0}.dr b{font-size:16px}
 .num{font-size:27px;font-weight:800;line-height:1.1}.num small{font-size:15px;font-weight:700;display:block}.up{color:var(--hi)}.dn{color:var(--lo)}.eq{color:var(--ok)}.nv{color:var(--ac)}
 .dr ul{margin:0;padding-left:18px}.av{padding:11px 14px;border-radius:9px;background:var(--amb);margin:8px 0}.av.grave{background:var(--hib);color:var(--hi);font-weight:600}
@@ -38,20 +42,23 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 @media(max-width:700px){.tr,.dr{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:900px){.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}.duo .foto{position:sticky;top:12px}}
 @media screen and (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}}
-@media print{@page{size:A4;margin:9mm}:root{color-scheme:light!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header nav,header p,section:not(#fluxo),.np{display:none!important}#fluxo{display:block!important}header{padding:7px 14px}h1{font-size:20px}main{padding:8px 0}body{font-size:11.2px;line-height:1.32}.cx{padding:6px 10px;max-width:none}.tr{gap:6px}.s{padding:1px 0}.s::after{font-size:13px;line-height:1}h2{font-size:14px;margin:8px 0 3px}h3{font-size:12.5px}.dose{font-size:15px;margin:1px 0}table{font-size:10.8px}th,td{padding:2.5px 6px}.ft,.mut,th{font-size:9.8px}p{margin:0 0 3px;max-width:none}}
+@media print{@page{size:A4;margin:7mm 8mm}:root{color-scheme:light!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header nav,header p,section:not(#fluxo),.np{display:none!important}#fluxo{display:block!important}header{padding:7px 14px}h1{font-size:20px}main{padding:8px 0}body{font-size:10.9px;line-height:1.28}.cx{padding:5px 10px;max-width:none}.tr{gap:6px}.s{padding:1px 0}.s::after{font-size:13px;line-height:1}h2{font-size:14px;margin:8px 0 3px}h3{font-size:12.5px}.dose{font-size:15px;margin:1px 0}table{font-size:10.8px}th,td{padding:1.8px 6px}.ft,.mut,th{font-size:9.8px}p{margin:0 0 3px;max-width:none}}
 </style></head><body>
 <header><h1>Insulina no diabetes gestacional</h1><p>Apoio à decisão do médico, baseado na Diretriz SBD 2026. <b>Se você é paciente, não mude sua dose por esta página: fale com seu médico.</b></p>
-<nav aria-label="Partes"><a href="#ajuste">Ajustar dose</a><a href="#iniciar">Dose inicial</a><a href="#fluxo">Fluxograma</a><a href="#diretrizes">Diretrizes</a></nav></header>
+<nav aria-label="Partes"><a href="#ajuste">Ajustar pela foto</a><a href="#iniciar">Dose inicial</a><a href="#fluxo">Fluxograma</a><a href="#diretrizes">Diretrizes</a></nav></header>
 <main>
 
 <section id="ajuste">
-<h2>1. Controle de glicemia</h2>
-<div class="row"><input id="arq" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"><label class="bt pri" for="arq">Abrir foto do controle</label><button id="ler" hidden>Ler números da foto</button><button id="exemplo">Ver exemplo</button><button id="limpar">Limpar tudo</button></div>
-<p class="mut" id="fmsg" role="status">Digite as glicemias na tabela. Se quiser, abra a foto do controle para copiar ao lado: ela não sai do seu aparelho.</p>
+<h2>1. Foto do controle</h2>
+<div class="row"><input id="arq" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"><label class="bt pri" for="arq">Escolher ou tirar foto</label><button id="ler" hidden>Ler com o Claude</button><button id="exemplo">Ver exemplo</button><button id="limpar">Limpar tudo</button></div>
+<p id="fmsg" role="status">Abra a foto do controle ou digite direto na tabela. A foto é lida no seu aparelho e não é enviada.</p>
+<div class="folha" id="folha" hidden><div class="g" style="align-items:center"><div><label for="flin">Dias (linhas) na foto</label><input id="flin" type="number" inputmode="numeric" min="1" max="31" value="7"></div></div>
+<b style="font-size:14px">Colunas de glicemia na folha, da esquerda para a direita</b><div class="g"><label class="ck"><input type="checkbox" id="cJ" checked>Jejum</label><label class="ck"><input type="checkbox" id="cPC" checked>Após café</label><label class="ck"><input type="checkbox" id="cAA" checked>Antes almoço</label><label class="ck"><input type="checkbox" id="cPA" checked>Após almoço</label><label class="ck"><input type="checkbox" id="cAJ" checked>Antes jantar</label><label class="ck"><input type="checkbox" id="cPJ" checked>Após jantar</label><label class="ck"><input type="checkbox" id="cD">Ao deitar</label><label class="ck"><input type="checkbox" id="cM">Madrugada</label></div>
+<button class="pri" id="local" type="button">Ler números</button><p class="mut" id="gmsg" role="status" style="margin:8px 0 0"></p></div>
 <div id="duo"><div class="foto" id="fotos"></div><div>
 <div class="scroll"><table id="grade"></table></div>
 <div class="row"><button id="mais">Mais um dia</button><label class="ck"><input type="checkbox" id="extra">Mostrar ao deitar e madrugada</label></div>
-<p class="mut">Vermelho: acima da meta. Azul: abaixo de 70.</p></div></div>
+<p class="mut">Vermelho: acima da meta. Azul: abaixo de 70. Amarelo com borda: a leitura ficou em dúvida.</p></div></div>
 
 <h2>2. Paciente</h2>
 <div class="g"><div><label for="peso">Peso atual (kg)</label><input id="peso" type="number" inputmode="decimal" min="35" max="250"></div><div><label for="ig">Semanas de gestação</label><input id="ig" type="number" inputmode="numeric" min="4" max="42"></div>
@@ -61,9 +68,9 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 <label class="ck"><input type="checkbox" id="vomitos">Vômitos ou comendo mal</label>
 <label class="ck"><input type="checkbox" id="dm1">Diabetes tipo 1</label>
 
-<h2>3. Doses de hoje (UI)</h2><p class="mut" id="dfoto">Deixe em branco o que ela não usa. Rápida = Regular, lispro ou asparte.</p>
-<div class="scroll"><table id="doses"><thead><tr><th></th><th>Café</th><th>Almoço</th><th>Jantar</th><th>Deitar</th></tr></thead><tbody><tr><th>Rápida</th><td><input id="rc" type="number" inputmode="numeric" min="0" aria-label="Rápida café"></td><td><input id="ra" type="number" inputmode="numeric" min="0" aria-label="Rápida almoço"></td><td><input id="rj" type="number" inputmode="numeric" min="0" aria-label="Rápida jantar"></td><td></td></tr><tr><th>NPH</th><td><input id="nc" type="number" inputmode="numeric" min="0" aria-label="NPH café"></td><td><input id="na" type="number" inputmode="numeric" min="0" aria-label="NPH almoço"></td><td><input id="nj" type="number" inputmode="numeric" min="0" aria-label="NPH jantar"></td><td><input id="nd" type="number" inputmode="numeric" min="0" aria-label="NPH ao deitar"></td></tr></tbody></table></div>
-<label class="ck"><input type="checkbox" id="conf"><span><b>Conferi todos os números</b> e as medidas são de depois da última mudança de dose.</span></label>
+<h2>3. Doses de hoje (UI)</h2><div class="g"><div><label for="basal">Insulina basal</label><select id="basal"><option value="nph">NPH (intermediária)</option><option value="ultra">Degludeca (ultralenta)</option><option value="u300">Glargina 300 (ultralenta)</option><option value="longa">Glargina 100 (lenta)</option></select></div><div><label for="rap">Insulina da refeição</label><select id="rap"><option value="regular">Regular (rápida)</option><option value="rapida">Asparte ou lispro (ultrarrápida)</option><option value="ultra">Fast-asparte (ultrarrápida)</option></select></div></div><p class="mut" id="dfoto">Deixe em branco o que ela não usa.</p>
+<div class="scroll"><table id="doses"><thead><tr><th></th><th>Café</th><th>Almoço</th><th>Jantar</th><th>Deitar</th></tr></thead><tbody><tr><th id="nrap">Regular</th><td><input id="rc" type="number" inputmode="numeric" min="0" aria-label="Rápida café"></td><td><input id="ra" type="number" inputmode="numeric" min="0" aria-label="Rápida almoço"></td><td><input id="rj" type="number" inputmode="numeric" min="0" aria-label="Rápida jantar"></td><td></td></tr><tr id="lnph"><th>NPH</th><td><input id="nc" type="number" inputmode="numeric" min="0" aria-label="NPH café"></td><td><input id="na" type="number" inputmode="numeric" min="0" aria-label="NPH almoço"></td><td><input id="nj" type="number" inputmode="numeric" min="0" aria-label="NPH jantar"></td><td><input id="nd" type="number" inputmode="numeric" min="0" aria-label="NPH ao deitar"></td></tr><tr id="lbl" hidden><th id="nbl">Degludeca</th><td colspan="4"><input id="bl" type="number" inputmode="numeric" min="0" aria-label="Basal, dose de 1 vez ao dia" style="max-width:120px"> 1 vez ao dia</td></tr></tbody></table></div>
+<label class="ck"><input type="checkbox" id="conf"><span><b>Conferi todos os números com a foto</b> e as medidas são de depois da última mudança de dose.</span></label>
 <button class="pri" id="calc">Calcular ajuste</button>
 <div id="res" aria-live="polite"></div>
 </section>
@@ -72,7 +79,7 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 <h2>Dose inicial</h2>
 <p>Para quem já tentou dieta e atividade por 7 a 14 dias e segue com 2 ou mais medidas acima da meta, ou com 30 a 50% das medidas altas em 7 dias.</p>
 <div class="g"><div><label for="ikg">Peso atual (kg)</label><input id="ikg" type="number" inputmode="decimal"></div><div><label for="iig">Semanas de gestação</label><input id="iig" type="number" inputmode="numeric"></div><div><label for="imj">Média do jejum</label><input id="imj" type="number" inputmode="numeric"></div><div><label for="imp">Maior média após refeição</label><input id="imp" type="number" inputmode="numeric"></div></div>
-<h3>Horários acima da meta</h3><div class="g"><label class="ck"><input type="checkbox" id="aJ">Jejum</label><label class="ck"><input type="checkbox" id="aPC">Após café</label><label class="ck"><input type="checkbox" id="aPA">Após almoço</label><label class="ck"><input type="checkbox" id="aPJ">Após jantar</label></div>
+<div class="g"><div><label for="ibasal">Insulina basal</label><select id="ibasal"><option value="nph">NPH (intermediária)</option><option value="ultra">Degludeca (ultralenta)</option><option value="u300">Glargina 300 (ultralenta)</option><option value="longa">Glargina 100 (lenta)</option></select></div><div><label for="irap">Insulina da refeição</label><select id="irap"><option value="regular">Regular (rápida)</option><option value="rapida">Asparte ou lispro (ultrarrápida)</option><option value="ultra">Fast-asparte (ultrarrápida)</option></select></div></div><h3>Horários acima da meta</h3><div class="g"><label class="ck"><input type="checkbox" id="aJ">Jejum</label><label class="ck"><input type="checkbox" id="aPC">Após café</label><label class="ck"><input type="checkbox" id="aPA">Após almoço</label><label class="ck"><input type="checkbox" id="aPJ">Após jantar</label></div>
 <div id="ires" aria-live="polite"></div>
 </section>
 
@@ -83,18 +90,19 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 <div class="cx q"><p>2 ou mais medidas acima da meta após 7 a 14 dias, ou 30 a 50% altas em 7 dias?</p><p style="font-weight:400">Também pode pesar: circunferência abdominal fetal no percentil 75 ou mais entre 29 e 33 semanas.</p></div><div class="s">Sim (se não, manter e seguir medindo)</div>
 <div class="cx"><h3>Antes da primeira dose</h3><p>Afastar diabetes prévio (jejum ≥ 126, HbA1c ≥ 6,5%), tipo 1, vômitos e cetose. Ensinar aplicação, rodízio e tratamento da hipoglicemia. Passar a medir 6 vezes ao dia.</p></div><div class="s">Qual horário está alto?</div>
 <div class="tr">
-<div class="cx"><h3>Só o jejum</h3><b>NPH ao deitar</b><span class="dose">0,1 a 0,2 UI/kg</span><p>8 UI às 22 h; 16 UI se o jejum médio for 110 ou mais.</p></div>
+<div class="cx"><h3>Só o jejum</h3><b>NPH ao deitar</b><span class="dose">0,1 a 0,2 UI/kg</span><p>8 UI às 22 h; 16 UI se o jejum médio for 110 ou mais. Com ultralenta: 0,1 UI/kg (8 UI).</p></div>
 <div class="cx"><h3>Só após refeição</h3><b>Rápida antes daquela refeição</b><span class="dose">0,1 UI/kg por refeição</span><p>8 UI antes do café, se só ele está alto. Mais cauteloso: 3 a 4 UI.</p></div>
-<div class="cx"><h3>Jejum e a maioria das refeições</h3><b>NPH + rápida</b><span class="dose">0,5 UI/kg/dia</span><p>0,3 antes de 24 semanas; até 0,7 no 3º trimestre se grave. Metade NPH (2/3 café, 1/3 deitar) e metade rápida (1/3 por refeição): NPH 13 + 6, rápida 6 + 6 + 6.</p></div></div><div class="s">Qual insulina?</div>
-<div class="cx"><ul><li><b>Começar com NPH e Regular:</b> eficazes, de baixo custo e fáceis de conseguir. Regular 30 a 40 min antes de comer.</li><li><b>Trocar Regular por asparte ou lispro</b> se o pós-refeição não ceder ou houver hipoglicemia. Aplicar até 15 min antes.</li><li><b>Ultralenta: degludeca</b> é alternativa à NPH (categoria A), com 3 a 4 dias entre ajustes. Glargina é categoria C; a bula permite se necessária. A detemir saiu do mercado.</li></ul></div><div class="s">Rever em 3 a 7 dias no começo</div>
+<div class="cx"><h3>Jejum e a maioria das refeições</h3><b>NPH + rápida</b><span class="dose">0,5 UI/kg/dia</span><p>0,3 antes de 24 semanas; até 0,7 no 3º trimestre se grave. Metade NPH (2/3 café, 1/3 deitar) e metade rápida (1/3 por refeição): NPH 13 + 6, rápida 6 + 6 + 6. Com ultralenta: 20 UI, 1 vez ao dia.</p></div></div><div class="s">Qual insulina?</div>
+<div class="tr"><div class="cx"><h3>Começar com</h3><p><b>NPH + Regular:</b> baixo custo e fáceis de conseguir. Regular 30 a 40 min antes de comer.</p></div><div class="cx"><h3>Ultrarrápida</h3><p>Se o pós-refeição não ceder ou houver hipoglicemia. <b>Asparte</b> (A) ou <b>lispro</b> (B): até 15 min antes. <b>Fast-asparte</b> (A): 0 a 2 min antes.</p></div><div class="cx"><h3>Ultralenta</h3><p><b>Degludeca</b> (A), 1 vez ao dia: considerar se a NPH causar hipoglicemia noturna. Glargina 100 ou 300 (C): cautela e concordância da paciente.</p></div></div><div class="s">Rever em 3 a 7 dias no começo</div>
 <div class="cx q"><p>Ajustar a dose que comanda o horário alterado</p></div></div>
 <h2>Que dose mexer</h2>
 <table class="stack"><thead><tr><th>Alterado</th><th>Dose a mudar</th><th>Por quê</th></tr></thead><tbody>
 <tr><td>Jejum</td><td>NPH ao deitar</td><td>Age de madrugada e define o jejum</td></tr><tr><td>Após café</td><td>Rápida do café</td><td>Cobre a subida daquela refeição</td></tr><tr><td>Antes do almoço</td><td>NPH do café</td><td>Começa a agir em 2 a 4 h</td></tr><tr><td>Após almoço</td><td>NPH do café, ou rápida do almoço se ela usa</td><td>A NPH da manhã tem pico em 4 a 10 h</td></tr><tr><td>Antes do jantar</td><td>NPH do almoço; se não usa, NPH do café</td><td>Cobre o fim da tarde</td></tr><tr><td>Após jantar</td><td>Rápida do jantar</td><td>Cobre a subida daquela refeição</td></tr></tbody></table>
+<p class="mut" style="margin-top:6px">Com ultralenta ou glargina: o jejum comanda a basal, e os horários após refeição comandam a insulina daquela refeição.</p>
 <h2>Quanto mudar</h2>
-<div class="tr"><div class="cx"><h3>Pouco acima da meta</h3><span class="dose">+10%</span><p>Mínimo 1 UI na rápida e 2 UI na NPH.</p></div><div class="cx"><h3>Metade ou mais alta, média bem acima</h3><span class="dose">+20%</span><p>Mínimo 2 UI. Bem acima: mais de 10 mg/dL no jejum ou 20 no pós.</p></div><div class="cx"><h3>Hipoglicemia (&lt; 70)</h3><span class="dose">−20%</span><p>Mínimo 2 UI, antes de qualquer aumento. Um valor isolado de 65 a 69: só não subir.</p></div></div>
+<div class="tr"><div class="cx"><h3>Pouco acima da meta</h3><span class="dose">+10%</span><p>Mínimo 1 UI na rápida e 2 UI na NPH.</p></div><div class="cx"><h3>Metade ou mais alta, média bem acima</h3><span class="dose">+20%</span><p>Mínimo 2 UI. Bem acima: mais de 10 mg/dL no jejum ou 20 no pós. <b>Ultralenta: no máximo +10%</b>, com 3 a 4 dias entre ajustes.</p></div><div class="cx"><h3>Hipoglicemia (&lt; 70)</h3><span class="dose">−20%</span><p>Mínimo 2 UI, antes de qualquer aumento. Um valor isolado de 65 a 69: só não subir.</p></div></div>
 <h2>Depois</h2><ul style="margin:0;padding-left:19px"><li><b>Rever</b> no mínimo a cada 15 dias até 30 semanas e toda semana depois.</li><li><b>Mais de 2 UI/kg/dia sem controle:</b> considerar somar metformina. Não usar se feto abaixo do percentil 50, restrição de crescimento ou doença renal.</li><li><b>Corticoide:</b> aumentar a insulina e medir mais até 72 h após a última dose; os estudos descrevem 27 a 45% a mais.</li><li><b>Após o parto:</b> na maioria dos casos de DMG, suspender a insulina.</li></ul>
-<p class="ft" style="margin-top:8px">Fontes. Indicação, faixas de dose, metas e metformina: SBD 2026. Horários, ação das insulinas e pós-parto: OPAS/MS/FEBRASGO/SBD 2019. Divisão das doses: MEAC-UFC 2025. O tamanho do ajuste não consta nas diretrizes brasileiras: vem de protocolos do Ben Taub/Baylor (20%), McGill (1 a 6 UI) e Barcelona (1 a 2 UI). São escolha prática desta ferramenta: os cortes de 110, 126 e 200, o passo de 10% e a revisão em 3 a 7 dias. Exemplos em UI para 80 kg.</p>
+<p class="ft" style="margin-top:8px">Fontes. Indicação, faixas de dose, metas e metformina: SBD 2026. Horários, ação das insulinas e pós-parto: OPAS/MS/FEBRASGO/SBD 2019. Divisão das doses: MEAC-UFC 2025. O tamanho do ajuste não consta nas diretrizes brasileiras: vem de protocolos do Ben Taub/Baylor (20%), McGill (1 a 6 UI) e Barcelona (1 a 2 UI; basal de 0,1 UI/kg com glargina). Horário da fast-asparte: bula. Letras A, B e C: categoria de risco da Anvisa. São escolha prática desta ferramenta: os cortes de 110, 126 e 200, o passo de 10%, a redução de 20%, o teto de 10% da ultralenta e a revisão em 3 a 7 dias. Exemplos em UI para 80 kg.</p>
 </section>
 
 <section id="diretrizes" hidden>
@@ -104,7 +112,7 @@ button,.bt{min-height:44px;padding:9px 18px;border-radius:9px;border:1px solid v
 <h3>Quanto mudar a dose: de onde veio</h3>
 <table class="stack"><thead><tr><th>Protocolo</th><th>Regra</th></tr></thead><tbody id="prot"></tbody></table>
 <h3>Limites desta ferramenta</h3>
-<ul><li>As regras foram testadas com casos simulados, não com pacientes.</li><li>Vale para DMG. Diabetes tipo 1, corticoide recente e vômitos ficam bloqueados.</li><li>A dose sai de regras fixas, calculadas no seu aparelho. Nada do que você digita é enviado.</li><li>Não encontrei consenso da FEBRASGO sobre insulina no DMG mais novo que o documento conjunto de 2019.</li></ul>
+<ul><li>As regras foram testadas com casos simulados, não com pacientes.</li><li>Vale para DMG. Diabetes tipo 1, corticoide recente e vômitos ficam bloqueados.</li><li>A leitura da foto erra. Em 120 folhas simuladas com letra manuscrita, acertou 95,5% dos valores; 0,2% saíram errados sem aviso. Foto real pode ser pior. Por isso a conferência é obrigatória.</li><li>As regras da ultralenta foram adaptadas: a SBD só define o intervalo de 3 a 4 dias, e os estudos de degludeca na gestação foram em diabetes tipo 1.</li><li>Não encontrei consenso da FEBRASGO sobre insulina no DMG mais novo que o documento conjunto de 2019.</li></ul>
 <h3>Fontes</h3><ul id="fontes"></ul>
 </section>
 </main>
@@ -116,7 +124,16 @@ const HOR = [
 const NOMEH = Object.fromEntries(HOR);
 const DOSES = [
   ['rc', 'Rápida café'], ['ra', 'Rápida almoço'], ['rj', 'Rápida jantar'],
-  ['nc', 'NPH café'], ['na', 'NPH almoço'], ['nj', 'NPH jantar'], ['nd', 'NPH ao deitar']];
+  ['nc', 'NPH café'], ['na', 'NPH almoço'], ['nj', 'NPH jantar'], ['nd', 'NPH ao deitar'], ['bl', 'Basal 1 vez ao dia']];
+const BASAL = { nph: 'NPH', longa: 'Glargina 100', ultra: 'Degludeca', u300: 'Glargina 300' };
+const RAP = {
+  regular: ['Regular', 'aplicar 30 a 40 min antes da refeição'],
+  rapida: ['Asparte ou lispro', 'aplicar até 15 min antes da refeição'],
+  ultra: ['Fast-asparte', 'aplicar de 0 a 2 min antes da refeição'] };
+const REF = { rc: 'café', ra: 'almoço', rj: 'jantar' };
+const nomeDose = (k, c) => k === 'bl' ? `${BASAL[c.basal] || 'Basal'}, 1 vez ao dia` : REF[k] ? `${(RAP[c.rap] || RAP.regular)[0]}, ${REF[k]}` : Object.fromEntries(DOSES)[k];
+const umaVez = c => !!c.basal && c.basal !== 'nph';          // basal 1x/dia em vez de NPH
+const lenta = c => c.basal === 'ultra' || c.basal === 'u300'; // ultralenta: titular mais devagar
 const NOMED = Object.fromEntries(DOSES);
 const POS = { PC: 1, PA: 1, PJ: 1 };
 const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
@@ -157,16 +174,25 @@ const isAlto = s => s.st === 'alto' || s.st === 'alto2';
 const isHipo = s => s.st === 'hipo' || s.st === 'hipo2';
 const total = d => DOSES.reduce((t, [k]) => t + (d[k] || 0), 0);
 
-function passo(k, dose, tipo) {
-  const nph = k[0] === 'n';
-  if (tipo === 'alto2') return Math.max(2, Math.round(dose * 0.2));
-  if (tipo === 'alto') return Math.max(nph ? 2 : 1, Math.round(dose * 0.1));
+function passo(k, dose, tipo, c) {
+  const bas = !REF[k];
+  if (tipo === 'alto2' && !(k === 'bl' && lenta(c))) return Math.max(2, Math.round(dose * 0.2));
+  if (tipo === 'alto' || tipo === 'alto2') return Math.max(bas ? 2 : 1, Math.round(dose * 0.1));
   if (tipo === 'baixo') return -Math.min(dose, Math.max(1, Math.round(dose * 0.1)));
   return -Math.min(dose, Math.max(2, Math.round(dose * 0.2)));       // hipoglicemia
 }
 
 // quais doses respondem por cada horário
-function dona(h, d, S, subir) {
+function dona(h, d, S, subir, c) {
+  if (umaVez(c)) switch (h) {
+    case 'J': case 'M': return 'bl';
+    case 'PC': return d.rc || subir ? 'rc' : 'bl';
+    case 'PA': return d.ra || subir ? 'ra' : 'bl';
+    case 'PJ': return d.rj || subir ? 'rj' : 'bl';
+    case 'AA': return subir ? null : d.rc ? 'rc' : 'bl';
+    case 'AJ': return subir ? null : d.ra ? 'ra' : 'bl';
+    case 'D': return d.rj ? 'rj' : 'bl';
+  }
   switch (h) {
     case 'J': case 'M': return d.nd ? 'nd' : d.nj ? 'nj' : 'nd';
     case 'PC': return d.rc || subir ? 'rc' : d.nc ? 'nc' : null;
@@ -180,16 +206,18 @@ function dona(h, d, S, subir) {
 const PQ = {
   nd: 'A NPH aplicada ao deitar age de madrugada e define a glicemia de jejum.',
   nj: 'Sem NPH ao deitar, é a NPH do jantar que cobre a madrugada e o jejum.',
-  rc: 'A insulina rápida do café cobre a subida logo depois dessa refeição.',
-  ra: 'A insulina rápida do almoço cobre a subida logo depois dessa refeição.',
-  rj: 'A insulina rápida do jantar cobre a subida logo depois dessa refeição.',
+  rc: 'A insulina do café cobre a subida logo depois dessa refeição.',
+  ra: 'A insulina do almoço cobre a subida logo depois dessa refeição.',
+  rj: 'A insulina do jantar cobre a subida logo depois dessa refeição.',
   nc: 'A NPH do café age do fim da manhã até a tarde.',
-  na: 'A NPH do almoço age da tarde até o começo da noite.'
+  na: 'A NPH do almoço age da tarde até o começo da noite.',
+  bl: 'A basal de 1 vez ao dia age nas 24 horas; o jejum é o melhor horário para julgá-la.'
 };
-const f0 = x => Math.round(x);
+const f0 = x => Math.round(x), f1 = x => (Math.round(x * 10) / 10).toString().replace('.', ','), min1 = t => t.charAt(0).toUpperCase() + t.slice(1);
+const FONTE = { sbd: 'SBD 2026', bt: 'Ben Taub/Baylor', bcn: 'Barcelona 2026', c19: 'Consenso 2019', eu: 'escolha desta ferramenta' };
 
 function ajustar(dias, d0, c) {
-  const d = {}; for (const [k] of DOSES) d[k] = Number(d0[k]) || 0;
+  const d = {}; for (const [k] of DOSES) d[k] = (umaVez(c) ? k[0] !== 'n' : k !== 'bl') ? Number(d0[k]) || 0 : 0;
   const S = resumo(dias, c), avisos = [], bloq = [], prop = {}, notas = [];
   const todos = HOR.flatMap(([h]) => S[h].v), kg = Number(c.peso) || 0, tdd = total(d);
   const hip = todos.filter(x => x < 70).length;
@@ -215,11 +243,11 @@ function ajustar(dias, d0, c) {
   for (const [h] of HOR) {                            // 1º: reduções
     const s = S[h];
     if (isHipo(s)) {
-      let k = dona(h, d, S, false);
+      let k = dona(h, d, S, false, c);
       if (!k || !d[k]) { notas.push(`${NOMEH[h]}: hipoglicemia sem dose que a explique no esquema informado. Confira as doses e a alimentação.`); continue; }
-      add(k, s.st, h, `${NOMEH[h]}: ${s.h70} valor(es) abaixo de 70, mínimo ${s.min}.`);
+      add(k, s.st, h, `${NOMEH[h]}: ${s.h70} ${s.h70 === 1 ? 'valor' : 'valores'} abaixo de 70; o menor foi ${s.min}.`);
     } else if (s.st === 'baixo') {
-      const k = dona(h, d, S, false);
+      const k = dona(h, d, S, false, c);
       if (k && d[k]) add(k, 'baixo', h, `${NOMEH[h]}: média ${f0(s.media)}, quase sempre abaixo de 100.`);
     }
   }
@@ -231,43 +259,66 @@ function ajustar(dias, d0, c) {
     if (pre && isAlto(S[pre]) && s.media - S[pre].media < gap) {
       notas.push(`${t} A refeição só somou ${f0(s.media - S[pre].media)} mg/dL: a glicemia já começou alta. Corrija primeiro ${NOMEH[pre].toLowerCase()}.`); continue;
     }
-    if (h === 'AA' && isAlto(S.PC)) { notas.push(`${t} O pós-café também está alto: corrija primeiro a rápida do café.`); continue; }
+    if (h === 'AA' && isAlto(S.PC)) { notas.push(`${t} O pós-café também está alto: corrija primeiro a insulina do café.`); continue; }
     if (h === 'AJ' && isAlto(S.PA)) { notas.push(`${t} O pós-almoço também está alto: corrija primeiro a dose que cobre o almoço.`); continue; }
-    if (h === 'J' && (S.M.h70 || S.D.h70)) { notas.push(`${t} Mas houve glicemia baixa à noite: não suba a NPH noturna.`); continue; }
-    add(dona(h, d, S, true), s.st, h, t);
+    if (h === 'J' && (S.M.h70 || S.D.h70)) { notas.push(`${t} Mas houve glicemia baixa à noite: não suba a insulina da noite.${umaVez(c) ? '' : ' Esse padrão (baixa de madrugada, alta de manhã) é motivo para discutir a troca da NPH por uma basal sem pico, como a degludeca.'}`); continue; }
+    const k = dona(h, d, S, true, c);
+    if (!k) { notas.push(`${t} Com basal de 1 vez ao dia, este horário sozinho não muda dose: se o jejum também está alto, a basal corrige os dois; se não, reveja o lanche.`); continue; }
+    add(k, s.st, h, t);
   }
-  const VIZ = { nd: ['J', 'M'], nj: ['D', 'M', 'J'], rc: ['PC', 'AA'], ra: ['PA', 'AJ'], rj: ['PJ', 'D'], nc: ['AA', 'PA', 'AJ'], na: ['AJ', 'PJ'] };
-  const CHAVE = { nd: ['J'], nj: ['J'], rc: ['PC'], ra: ['PA'], rj: ['PJ'], nc: d.ra ? ['AA', 'AJ'] : ['PA', 'AJ'], na: ['AJ'] };
+  const VIZ = { nd: ['J', 'M'], nj: ['D', 'M', 'J'], rc: ['PC', 'AA'], ra: ['PA', 'AJ'], rj: ['PJ', 'D'], nc: ['AA', 'PA', 'AJ'], na: ['AJ', 'PJ'], bl: ['J', 'AA', 'AJ', 'D', 'M'] };
+  const CHAVE = { nd: ['J'], nj: ['J'], rc: ['PC'], ra: ['PA'], rj: ['PJ'], nc: d.ra ? ['AA', 'AJ'] : ['PA', 'AJ'], na: ['AJ'], bl: ['J'] };
+  const nh = h => NOMEH[h].toLowerCase(), lista = a => a.map(nh).join(', ');
+  // cada critério: [regra, como se aplica nesta paciente, fonte]
+  const cDados = k => ['Só mexer para cima com 3 ou mais medidas no horário', CHAVE[k].map(h => `${nh(h)}: ${S[h].n} ${S[h].n === 1 ? 'medida' : 'medidas'}`).join('; '), FONTE.eu];
+  const cAlto = h => ['Subir quando 2 ou mais medidas, e pelo menos 30% delas, estão altas no mesmo horário', `${nh(h)}: ${S[h].acima} de ${S[h].n} (${f0(S[h].pct * 100)}%) em ${S[h].meta[1]} mg/dL ou mais`, `${FONTE.sbd}, critério de iniciar insulina adaptado a cada horário`];
+  const cTam = (h, k, dose, dif) => {
+    const s = S[h], g = s.st === 'alto2', cap = k === 'bl' && lenta(c), lim = POS[h] ? 20 : 10, p = g && !cap ? 20 : 10, mn = p === 20 || !REF[k] ? 2 : 1;
+    return [cap ? 'Ultralenta: subir no máximo 10% por vez (mínimo 2 UI)' : `Subir 20% (mínimo 2 UI) se metade ou mais das medidas está alta e a média passa da meta em mais de ${lim} mg/dL; senão, 10% (mínimo ${REF[k] ? 1 : 2} UI)`,
+      `${f0(s.pct * 100)}% altas; média ${f1(s.media)}, ${f1(Math.abs(s.media - s.meta[1]))} ${s.media >= s.meta[1] ? 'acima' : 'abaixo'} de ${s.meta[1]}. Passo de ${p}%: ${p}% de ${dose} UI = ${f1(dose * p / 100)}${dose * p / 100 < mn ? `, vale o mínimo de ${mn}` : Number.isInteger(dose * p / 100) ? '' : ', arredondado'}. ${dose} + ${dif} = ${dose + dif} UI`,
+      cap ? `titulação mais lenta: ${FONTE.sbd}; o teto de 10% é ${FONTE.eu}` : p === 20 ? `20%: ${FONTE.bt}; cortes da média: ${FONTE.eu}` : `${FONTE.eu}; na prática, fica perto de 1 a 2 UI (${FONTE.bcn})`];
+  };
+  const cDona = k => ['Mudar só a insulina que cobre o horário alterado', PQ[k], `${FONTE.c19}; ${FONTE.bt}`];
+  const cSeg = (k, ruim) => ['Não subir se houve valor abaixo de 70 em horário coberto pela mesma dose', ruim.length ? `houve em: ${lista(ruim)}. O aumento fica suspenso` : (v => `nenhum valor abaixo de 70 em: ${lista(v)}${v.length < VIZ[k].length ? `. Sem medidas em: ${lista(VIZ[k].filter(h => !S[h].n))}` : ''}`)(VIZ[k].filter(h => S[h].n)), FONTE.eu];
+  const cUltra = () => ['Ultralenta: esperar 3 a 4 dias entre ajustes', `${S.J.n} jejuns medidos depois da última mudança; a ferramenta exige 4`, FONTE.sbd];
   const manter = k => {
-    const f = CHAVE[k].filter(h => S[h].n < 3), a = CHAVE[k].filter(h => isAlto(S[h])), low = VIZ[k].some(h => S[h].h70);
-    if (f.length) return `Mantida por falta de dados: menos de 3 medidas em ${f.map(h => NOMEH[h].toLowerCase()).join(' e ')}.`;
-    if (a.length) return 'Há valor alto no horário dela, mas outra causa vem primeiro (veja Outras observações).';
-    if (low) return 'Houve valor abaixo de 70 em horário que ela cobre: não subir.';
-    return `Na meta: ${CHAVE[k].map(h => `${NOMEH[h].toLowerCase()} com média ${f0(S[h].media)}`).join(', ')}.`;
+    const f = CHAVE[k].filter(h => S[h].n < 3), a = CHAVE[k].filter(h => isAlto(S[h])), low = VIZ[k].filter(h => S[h].h70);
+    if (f.length) return [`Mantida por falta de dados: menos de 3 medidas em ${f.map(nh).join(' e ')}.`, [cDados(k)]];
+    if (a.length) return ['Há valor alto no horário dela, mas outra causa vem primeiro (veja Outras observações).', a.map(cAlto)];
+    if (low.length) return ['Houve valor abaixo de 70 em horário que ela cobre: não subir.', [cSeg(k, low)]];
+    return [`Na meta: ${CHAVE[k].map(h => `${nh(h)} com média ${f0(S[h].media)}`).join(', ')}.`, [['Manter quando o horário que a dose cobre não preenche critério de subir nem de reduzir', CHAVE[k].map(h => `${nh(h)}: ${S[h].acima} de ${S[h].n} altas (meta abaixo de ${S[h].meta[1]}), nenhuma abaixo de 70`).join('; '), `metas: ${FONTE.sbd}`]]];
   };
   const n = { ...d }, itens = [];
   for (const [k] of DOSES) {
-    const p = prop[k]; if (!p) { if (d[k]) itens.push({ k, de: d[k], para: d[k], dif: 0, pq: [manter(k)] }); continue; }
-    const red = p.filter(x => x.tipo.startsWith('hipo') || x.tipo === 'baixo'), usa = red.length ? red : p;
-    let dif, inicio = false;
-    if (red.length) dif = Math.min(...red.map(x => passo(k, d[k], x.tipo)));
-    else {
-      inicio = !d[k];
-      dif = inicio ? (k[0] === 'n' ? Math.max(4, Math.floor(kg * 0.1)) : 4) : Math.max(...p.map(x => passo(k, d[k], x.tipo)));
-      const viz = VIZ[k];
-      const lim = viz.filter(h => S[h].h70);
-      if (lim.length) { itens.push({ k, de: d[k], para: d[k], dif: 0, seg: true, pq: [...p.map(x => x.txt), `Não subir agora: houve valor abaixo de 70 em ${lim.map(h => NOMEH[h].toLowerCase()).join(' e ')}, que esta dose também cobre.`] }); continue; }
+    const p = prop[k], base = { k, nome: nomeDose(k, c), de: d[k], para: d[k], dif: 0 };
+    if (!p) { if (d[k]) { const [t, crit] = manter(k); itens.push({ ...base, pq: [t], crit }); } continue; }
+    const red = p.filter(x => x.tipo.startsWith('hipo') || x.tipo === 'baixo');
+    if (red.length) {
+      const pior = red.reduce((a, b) => passo(k, d[k], a.tipo, c) <= passo(k, d[k], b.tipo, c) ? a : b), dif = passo(k, d[k], pior.tipo, c), hp = pior.tipo.startsWith('hipo'), pc = hp ? 20 : 10, mn = hp ? 2 : 1, s = S[pior.h];
+      n[k] = d[k] + dif;
+      const crit = [hp ? ['Reduzir se houver valor abaixo de 65, ou 2 ou mais abaixo de 70. Vem antes de qualquer aumento', `${nh(pior.h)}: ${s.h70} ${s.h70 === 1 ? 'valor' : 'valores'} abaixo de 70; o menor foi ${s.min}`, `alvo mínimo de 65: ${FONTE.sbd}; reduzir se repetido: ${FONTE.bcn}`]
+        : ['Reduzir se metade ou mais das medidas após a refeição está abaixo de 100', `${nh(pior.h)}: ${s.v.filter(x => x < 100).length} de ${s.n} abaixo de 100; média ${f1(s.media)}`, `pós-refeição de 100 ou mais com insulina: ${FONTE.c19}`],
+        [`Reduzir ${pc}%, no mínimo ${mn} UI`, `${pc}% de ${d[k]} UI = ${f1(d[k] * pc / 100)}${d[k] * pc / 100 < mn ? `, vale o mínimo de ${mn}` : ''}. ${d[k]} − ${-dif} = ${n[k]} UI`, FONTE.eu], cDona(k)];
+      const pq = red.map(x => x.txt); if (hp) pq.push('Se houve causa clara (pulou refeição, exercício), pode manter a dose e corrigir a causa.');
+      if (p.length > red.length) pq.push('Outro horário pedia aumento desta mesma dose; a redução tem prioridade.');
+      itens.push({ ...base, para: n[k], dif, pq, crit }); continue;
     }
-    n[k] = d[k] + dif;
-    const pq = usa.map(x => x.txt); pq.push(PQ[k]);
-    const pc = d[k] ? Math.round(Math.abs(dif) / d[k] * 100) : 0;
-    if (inicio) pq.push(k[0] === 'n' ? 'Não havia esta dose: começar com 0,1 UI/kg.' : 'Não havia esta dose: começar com 4 UI.');
-    else if (dif > 0) pq.push(usa.some(x => x.tipo === 'alto2') ? `Metade ou mais dos valores altos e média bem acima: passo de 20%, mínimo 2 UI (aqui, ${pc}%).` : `Alteração leve: passo de 10%, mínimo ${k[0] === 'n' ? 2 : 1} UI (aqui, ${pc}%).`);
-    else pq.push(red.some(x => x.tipo.startsWith('hipo')) ? 'Hipoglicemia vem antes de qualquer aumento: reduzir 20%, mínimo 2 UI. Se houve causa clara (pulou refeição, exercício), pode manter a dose e corrigir a causa.' : 'Valores baixos repetidos: reduzir 10%, mínimo 1 UI.');
-    if (red.length && p.length > red.length) pq.push('Outro horário pedia aumento desta mesma dose; a redução tem prioridade.');
-    itens.push({ k, de: d[k], para: n[k], dif, inicio, pq });
+    const lim = VIZ[k].filter(h => S[h].h70), txt = p.map(x => x.txt);
+    if (lim.length) {
+      itens.push({ ...base, seg: true, pq: [...txt, `Não subir agora: houve valor abaixo de 70 em ${lim.map(nh).join(' e ')}.`], crit: [...p.map(x => cAlto(x.h)), cSeg(k, lim)] });
+      if (REF[k] && c.rap === 'regular') notas.push(`${NOMEH[p[0].h]} alto com glicemia baixa depois: a Regular pode estar agindo tarde. É motivo para discutir asparte, lispro ou fast-asparte (${FONTE.sbd}, R6).`);
+      continue;
+    }
+    if (k === 'bl' && lenta(c) && d[k] && S.J.n < 4) { itens.push({ ...base, seg: true, pq: [...txt, 'Ainda é cedo para julgar a dose da ultralenta.'], crit: [...p.map(x => cAlto(x.h)), cUltra()] }); continue; }
+    const inicio = !d[k], m = p.reduce((a, b) => passo(k, d[k], a.tipo, c) >= passo(k, d[k], b.tipo, c) ? a : b);
+    const dif = inicio ? (REF[k] ? 4 : Math.max(4, Math.floor(kg * 0.1))) : passo(k, d[k], m.tipo, c); n[k] = d[k] + dif;
+    const crit = [...p.map(x => cAlto(x.h)), cDona(k),
+      inicio ? (REF[k] ? ['Dose nova antes de uma refeição: começar com 4 UI', 'ela não usa insulina nesta refeição: 0 + 4 = 4 UI', 'ADA 2026, para adultos fora da gestação'] : ['Basal nova: começar com 0,1 UI/kg', `0,1 × ${f1(kg)} kg = ${f1(kg * .1)}${dif === 4 && kg * .1 < 4 ? ', vale o mínimo de 4' : ', arredondado para baixo'}: ${dif} UI`, `${FONTE.sbd}, limite inferior de 0,1 a 0,2`]) : cTam(m.h, k, d[k], dif),
+      cSeg(k, [])];
+    if (k === 'bl' && lenta(c) && !inicio) crit.push(cUltra());
+    itens.push({ ...base, para: n[k], dif, inicio, pq: txt, crit });
   }
-  if (isAlto(S.J) && !S.M.n && n.nd > d.nd) notas.push('Jejum alto sem medida de madrugada: peça 2 ou 3 medidas às 3 h para afastar hipoglicemia noturna.');
+  if (isAlto(S.J) && !S.M.n && (n.nd > d.nd || n.bl > d.bl)) notas.push('Jejum alto sem medida de madrugada: peça 2 ou 3 medidas às 3 h para afastar hipoglicemia noturna.');
   for (const h of ['J', 'PC', 'PA', 'PJ']) if (S[h].st === 'poucos' || S[h].st === 'vazio') notas.push(`${NOMEH[h]}: menos de 3 medidas. Não dá para subir dose por este horário.`);
   const tddN = total(n);
   if (tddN / kg > 2) avisos.push(['atencao', `Dose total acima de 2 UI/kg/dia (${(tddN / kg).toFixed(1).replace('.', ',')}). Revise técnica, locais de aplicação e adesão. A SBD sugere associar metformina, se não houver feto abaixo do percentil 50, restrição de crescimento ou doença renal.`]);
@@ -275,38 +326,201 @@ function ajustar(dias, d0, c) {
   return { bloq, avisos, notas, S, d, n, itens, tdd, tddN };
 }
 
-// c: peso, ig, mj (média do jejum), mp (maior média pós); alt: {J,PC,PA,PJ} booleanos
+// c: peso, ig, mj (média do jejum), mp (maior média pós), basal, rap; alt: {J,PC,PA,PJ} booleanos
 function iniciar(c, alt) {
-  const kg = Number(c.peso) || 0, ref = ['PC', 'PA', 'PJ'].filter(h => alt[h]), R = { PC: 'rc', PA: 'ra', PJ: 'rj' };
-  const d = {}, r = { d, pq: [] }, fl = x => Math.max(2, Math.floor(x));
+  const kg = Number(c.peso) || 0, ref = ['PC', 'PA', 'PJ'].filter(h => alt[h]), R = { PC: 'rc', PA: 'ra', PJ: 'rj' }, uma = umaVez(c), B = BASAL[c.basal || 'nph'];
+  const d = {}, r = { d, crit: [] }, fl = x => Math.max(2, Math.floor(x)), v = x => String(x).replace('.', ',');
   if (!kg || (!alt.J && !ref.length)) return null;
-  if (alt.J && !ref.length) {
-    const f = c.mj >= 110 ? 0.2 : 0.1; d.nd = fl(kg * f); r.tipo = 'Só jejum alto'; r.fator = f;
-    r.pq.push(`NPH ao deitar, ${f === 0.1 ? '0,1' : '0,2'} UI/kg. A SBD 2026 indica NPH noturna de 0,1 a 0,2 UI/kg quando só o jejum está alto.`);
-  } else if (!alt.J || ref.length === 1) {
+  const jejum = () => {
+    const f = !uma && c.mj >= 110 ? 0.2 : 0.1, k = uma ? 'bl' : 'nd'; d[k] = fl(kg * f); r.fator = (r.fator || 0) + f;
+    r.crit.push(uma ? [`Jejum alto: ${B} 1 vez ao dia, 0,1 UI/kg`, `0,1 × ${v(kg)} kg = ${d[k]} UI`, `${FONTE.bcn}, que usa glargina (0,1 UI/kg de basal após 24 semanas). A SBD descreve 0,1 a 0,2 só para a NPH`]
+      : ['Jejum alto: NPH ao deitar, 0,1 UI/kg; 0,2 se a média do jejum é 110 ou mais', `média ${v(c.mj)}: ${v(f)} × ${v(kg)} kg = ${d[k]} UI`, `faixa de 0,1 a 0,2: ${FONTE.sbd}; corte de 110: ${FONTE.eu}`]);
+  };
+  if (!ref.length) { r.tipo = 'Só jejum alto'; jejum(); }
+  else if (!alt.J || ref.length === 1) {
     ref.forEach(h => d[R[h]] = fl(kg * 0.1)); r.tipo = alt.J ? 'Jejum e uma refeição' : ref.length === 1 ? 'Só uma refeição' : 'Só depois das refeições'; r.fator = 0.1 * ref.length;
-    r.pq.push('Insulina rápida só nas refeições alteradas, 0,1 UI/kg em cada uma (limite inferior da faixa de 0,1 a 0,2 da SBD 2026).');
-    if (alt.J) { const f = c.mj >= 110 ? 0.2 : 0.1; d.nd = fl(kg * f); r.fator += f; r.pq.push(`Mais NPH ao deitar, ${f === 0.1 ? '0,1' : '0,2'} UI/kg, para o jejum.`); }
+    r.crit.push(['Refeição alta: 0,1 UI/kg antes de cada refeição alterada', `0,1 × ${v(kg)} kg = ${fl(kg * .1)} UI em: ${ref.map(h => REF[R[h]]).join(', ')}`, `faixa de 0,1 a 0,2: ${FONTE.sbd}`]);
+    if (alt.J) jejum();
   } else {
-    const grave = c.mj >= 126 || c.mp >= 200, f = c.ig < 24 ? 0.3 : c.ig >= 28 && grave ? 0.7 : 0.5;
-    const T = kg * f, nph = T / 2, rap = T / 2;
-    d.nc = fl(nph * 2 / 3); d.nd = fl(nph / 3); ref.forEach(h => d[R[h]] = fl(rap / 3));
-    r.tipo = 'Jejum e a maioria das refeições'; r.fator = f;
-    r.pq.push(`Dose total calculada com ${String(f).replace('.', ',')} UI/kg/dia${f === 0.3 ? ' (antes de 24 semanas)' : f === 0.7 ? ' (3º trimestre com jejum médio de 126 ou mais, ou pós de 200 ou mais)' : ''}. Faixa da SBD 2026: 0,3 a 1,0.`);
-    r.pq.push('Metade NPH (2/3 no café e 1/3 ao deitar) e metade rápida (1/3 por refeição, só nas refeições alteradas).');
+    const grave = c.mj >= 126 || c.mp >= 200, f = c.ig < 24 ? 0.3 : c.ig >= 28 && grave ? 0.7 : 0.5, T = kg * f;
+    if (uma) d.bl = fl(T / 2); else { d.nc = fl(T / 3); d.nd = fl(T / 6); }
+    ref.forEach(h => d[R[h]] = fl(T / 6)); r.tipo = 'Jejum e a maioria das refeições'; r.fator = f;
+    r.crit.push(['Dose total: 0,3 UI/kg/dia antes de 24 semanas; 0,5 depois; 0,7 no 3º trimestre com jejum médio de 126 ou mais, ou pós de 200 ou mais', `${v(c.ig)} semanas, jejum médio ${v(c.mj)}, maior média pós ${v(c.mp)}: ${v(f)} × ${v(kg)} kg = ${f1(T)} UI`, `faixa de 0,3 a 1,0: ${FONTE.sbd}; cortes: ${FONTE.eu}`],
+      ['Metade basal e metade antes das refeições', uma ? `basal: ${f1(T / 2)} → ${d.bl} UI de ${B}, sempre no mesmo horário; refeições: ${f1(T / 2)} ÷ 3 → ${fl(T / 6)} UI em cada refeição alterada` : `NPH: ${f1(T / 2)}, com 2/3 no café (${d.nc} UI) e 1/3 ao deitar (${d.nd} UI); refeições: ${f1(T / 2)} ÷ 3 → ${fl(T / 6)} UI em cada refeição alterada`, `MEAC-UFC 2025; ${FONTE.bcn}`]);
   }
   r.total = total(d); r.porKg = r.total / kg;
   return r;
 }
 
+// Leitor local de tabela manuscrita: endireita pelos 4 cantos, recorta cada célula e lê cada algarismo.
+// Tudo no aparelho; nenhum dado sai da página. Pesos treinados por treinar.py (MNIST + variações).
+const Leitor = (() => {
+  const CW = 132, CH = 84, MG = 26;                        // célula e margem, em pixels, depois de endireitar
+  let W = null;
+  const carrega = p => { W = {}; for (const k in p) { const b = typeof atob === 'function' ? Uint8Array.from(atob(p[k][1]), c => c.charCodeAt(0)) : Buffer.from(p[k][1], 'base64'), i = new Int8Array(b.buffer, b.byteOffset, b.length), f = new Float32Array(i.length); for (let j = 0; j < f.length; j++) f[j] = i[j] * p[k][0]; W[k] = f; } };
+
+  // quadrado unitário -> 4 cantos (se, sd, id, ie)
+  function homografia([a, b, c, d]) {
+    const dx1 = b[0] - c[0], dx2 = d[0] - c[0], dx3 = a[0] - b[0] + c[0] - d[0], dy1 = b[1] - c[1], dy2 = d[1] - c[1], dy3 = a[1] - b[1] + c[1] - d[1], q = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / q, h = (dx1 * dy3 - dx3 * dy1) / q;
+    const A = b[0] - a[0] + g * b[0], B = d[0] - a[0] + h * d[0], D = b[1] - a[1] + g * b[1], E = d[1] - a[1] + h * d[1];
+    return (u, v) => { const w = g * u + h * v + 1; return [(A * u + B * v + a[0]) / w, (D * u + E * v + a[1]) / w]; };
+  }
+  function endireita(im, cantos, R, C) {
+    const w = C * CW + 2 * MG, h = R * CH + 2 * MG, o = new Float32Array(w * h), H = homografia(cantos);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const [X, Y] = H((x - MG) / (C * CW), (y - MG) / (R * CH)), x0 = Math.max(0, Math.min(im.w - 2, Math.floor(X))), y0 = Math.max(0, Math.min(im.h - 2, Math.floor(Y)));
+      const fx = Math.max(0, Math.min(1, X - x0)), fy = Math.max(0, Math.min(1, Y - y0)), i = y0 * im.w + x0;
+      o[y * w + x] = (im.d[i] * (1 - fx) + im.d[i + 1] * fx) * (1 - fy) + (im.d[i + im.w] * (1 - fx) + im.d[i + im.w + 1] * fx) * fy;
+    }
+    return { w, h, d: o };
+  }
+  // tinta = quanto o ponto é mais escuro que o papel em volta (corrige sombra)
+  function tinta(im) {
+    const { w, h, d } = im, S = new Float64Array((w + 1) * (h + 1)), S2 = new Float64Array((w + 1) * (h + 1)), r = 30, o = new Float32Array(w * h);
+    const soma = (T, f) => { for (let y = 0; y < h; y++) { let l = 0; for (let x = 0; x < w; x++) { l += f(y * w + x); T[(y + 1) * (w + 1) + x + 1] = T[y * (w + 1) + x + 1] + l; } } };
+    const caixa = (T, x, y) => { const a = Math.max(0, x - r), b = Math.min(w, x + r + 1), c = Math.max(0, y - r), e = Math.min(h, y + r + 1); return T[e * (w + 1) + b] - T[c * (w + 1) + b] - T[e * (w + 1) + a] + T[c * (w + 1) + a]; };
+    soma(S, i => d[i]); const N = new Float64Array((w + 1) * (h + 1)); const m = new Uint8Array(w * h);
+    soma(N, () => 1);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; m[i] = d[i] >= caixa(S, x, y) / caixa(N, x, y) * .97 ? 1 : 0; }   // papel: acima da média local
+    soma(S2, i => m[i] ? d[i] : 0); soma(N, i => m[i]);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x, n = caixa(N, x, y), p = n > 30 ? caixa(S2, x, y) / n : 255; o[i] = Math.max(0, Math.min(1, (p - d[i]) / Math.max(40, p))); }
+    return { w, h, d: o };
+  }
+  // procura a linha impressa perto do lugar esperado; devolve [posição, força]
+  function linha(T, vert, pos, a, b, raio) {
+    let m = -1, q = pos; const L = b - a, lim = vert ? T.w : T.h;
+    for (let p = Math.max(1, Math.round(pos - raio)); p <= Math.min(lim - 2, Math.round(pos + raio)); p++) {
+      let s = 0; for (let t = a; t < b; t++) { const i = k => vert ? t * T.w + k : k * T.w + t; if (Math.max(T.d[i(p - 1)], T.d[i(p)], T.d[i(p + 1)]) > .13) s++; }
+      const f = s / L - Math.abs(p - pos) * .003; if (f > m) { m = f; q = p; }
+    }
+    return [q, m];
+  }
+  // força de uma linha que pode estar inclinada (dedo fora do canto exato)
+  function inclinada(T, vert, p, a, b) {
+    let m = 0; const L = b - a, lim = (vert ? T.w : T.h) - 2;
+    for (let k = -14; k <= 14; k += 2) { let s = 0; for (let t = a; t < b; t += 2) { const q = Math.round(p + k * ((t - a) / L - .5)); if (q < 1 || q > lim) continue; const i = z => vert ? t * T.w + z : z * T.w + t; if (Math.max(T.d[i(q - 1)], T.d[i(q)], T.d[i(q + 1)]) > .13) s += 2; } m = Math.max(m, s / L); }
+    return m;
+  }
+  // linhas internas: usa as impressas, mesmo com larguras desiguais; sem elas, divide por igual
+  function eixo(T, vert, N, passo) {
+    const ini = MG, fim = MG + N * passo, a = MG + 4, b = (vert ? T.h : T.w) - MG - 4, f = [], borda = p => { const [q, v] = linha(T, vert, p, a, b, vert ? 22 : 18); return v > .55 ? q : p; };
+    const E = borda(ini), D = borda(fim), P = []; for (let p = 0; p < fim + MG; p++) f.push(p > E + passo * .3 && p < D - passo * .3 ? inclinada(T, vert, p, a, b) : 0);
+    [...f.keys()].filter(p => f[p] > .72).sort((x, y) => f[y] - f[x]).forEach(p => { if (P.length < N - 1 && P.every(q => Math.abs(q - p) > passo * .3)) { const z = []; for (let q = p - 9; q <= p + 9; q++) if (f[q] >= f[p] - .03) z.push(q); P.push(Math.round(z.reduce((x, y) => x + y) / z.length)); } });
+    const igual = Array.from({ length: N - 1 }, (_, i) => E + (D - E) * (i + 1) / N);
+    const m = P.length === N - 1 ? P.sort((x, y) => x - y) : igual.map(p => { const [q, v] = linha(T, vert, p, a, b, vert ? 22 : 18); return Math.round(v > .55 ? q : p); });
+    return { pos: [E, ...m, D], achou: P.length === N - 1 };
+  }
+  function grade(T, R, C) { const x = eixo(T, 1, C, CW), y = eixo(T, 0, R, CH); return { X: x.pos, Y: y.pos, achou: x.achou && y.achou }; }
+  // só a grade, em coordenadas da foto, para mostrar ao usuário antes de ler
+  function verGrade(im, cantos, R, C) {
+    const g = grade(tinta(endireita(im, cantos, R, C)), R, C), H = homografia(cantos), u = x => (x - MG) / (C * CW), v = y => (y - MG) / (R * CH);
+    return { achou: g.achou, linhas: [...g.X.map(x => [H(u(x), v(g.Y[0])), H(u(x), v(g.Y[R]))]), ...g.Y.map(y => [H(u(g.X[0]), v(y)), H(u(g.X[C]), v(y))])] };
+  }
+  function rede(x) {                                       // 3 convoluções + camada final
+    let w = 28, ch = 1, a = x;
+    for (const [n, k] of [['c1', 16], ['c2', 32], ['c3', 64]]) {
+      const P = W[n + '.weight'], B = W[n + '.bias'], o = new Float32Array(k * w * w);
+      for (let f = 0; f < k; f++) {
+        const of = f * w * w; for (let i = 0; i < w * w; i++) o[of + i] = B[f];
+        for (let c = 0; c < ch; c++) for (let j = 0; j < 9; j++) { const p = P[(f * ch + c) * 9 + j], dy = (j / 3 | 0) - 1, dx = j % 3 - 1; for (let y = Math.max(0, -dy); y < Math.min(w, w - dy); y++) for (let z = Math.max(0, -dx); z < Math.min(w, w - dx); z++) o[of + y * w + z] += p * a[c * w * w + (y + dy) * w + z + dx]; }
+      }
+      const v = w >> 1, q = new Float32Array(k * v * v);
+      for (let f = 0; f < k; f++) for (let y = 0; y < v; y++) for (let z = 0; z < v; z++) { const i = f * w * w + 2 * y * w + 2 * z; q[f * v * v + y * v + z] = Math.max(0, o[i], o[i + 1], o[i + w], o[i + w + 1]); }
+      a = q; w = v; ch = k;
+    }
+    const L = [], P = W['f.weight'], B = W['f.bias']; for (let i = 0; i < 11; i++) { let s = B[i]; for (let j = 0; j < 576; j++) s += P[i * 576 + j] * a[j]; L.push(s); }
+    const M = Math.max(...L), e = L.map(v => Math.exp(v - M)), s = e.reduce((p, q) => p + q); return e.map(v => v / s);
+  }
+  function normaliza(pts, cel) {                           // como no MNIST: caixa de 20, centro de massa no meio
+    let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1, mx = 0; for (const i of pts) { const x = i % cel.w, y = i / cel.w | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); mx = Math.max(mx, cel.d[i]); }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, k = Math.max(bw, bh) / 20, nw = Math.max(1, Math.round(bw / k)), nh = Math.max(1, Math.round(bh / k)), g = new Float32Array(bw * bh), o = new Float32Array(nw * nh);
+    for (const i of pts) g[((i / cel.w | 0) - y0) * bw + i % cel.w - x0] = Math.min(1, cel.d[i] / (mx * .75));
+    const kx = bw / nw, ky = bh / nh;
+    for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) { let s = 0, n = 0; for (let v = y * ky; v < (y + 1) * ky - 1e-6; v = Math.floor(v) + 1) for (let u = x * kx; u < (x + 1) * kx - 1e-6; u = Math.floor(u) + 1) { const p = (Math.min(Math.floor(v) + 1, (y + 1) * ky) - v) * (Math.min(Math.floor(u) + 1, (x + 1) * kx) - u); s += p * g[Math.min(bh - 1, v | 0) * bw + Math.min(bw - 1, u | 0)]; n += p; } o[y * nw + x] = s / n; }
+    let s = 1e-6, cx = 0, cy = 0; for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) { const v = o[y * nw + x]; s += v; cx += v * (x + .5); cy += v * (y + .5); }
+    const px = Math.max(0, Math.min(28 - nw, Math.round(14 - cx / s))), py = Math.max(0, Math.min(28 - nh, Math.round(14 - cy / s))), q = new Float32Array(784);
+    for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) q[(y + py) * 28 + x + px] = o[y * nw + x];
+    return { q, bw, bh, x0, x1, y0, y1 };
+  }
+  function algarismo(pts, cel) { const n = normaliza(pts, cel), p = rede(n.q); if (Leitor.grava) Leitor.grava.push(n.q); let d = 0; for (let i = 1; i < 10; i++) if (p[i] > p[d]) d = i; return { d, p: p[d], nao: p[10], ...n, q: 0 }; }
+  // leituras possíveis de um borrão: um algarismo só, ou dois (três) grudados
+  function opcoes(pts, cel, prof = 0) {
+    const a = algarismo(pts, cel), out = [[a]];
+    if (prof > 1 || a.bw < 22 || a.bw < a.bh * .6 || (a.p > .9 && a.bw < a.bh)) return out;
+    const col = new Float32Array(cel.w); for (const i of pts) col[i % cel.w]++;
+    const cand = []; for (let x = a.x0 + Math.round(a.bw * .2); x <= a.x1 - Math.round(a.bw * .2); x++) cand.push([col[x] + Math.abs(x - (a.x0 + a.x1) / 2) * .05, x]);
+    cand.sort((p, q) => p[0] - q[0]); const uso = []; for (const [, x] of cand) if (uso.every(u => Math.abs(u - x) > 5)) { uso.push(x); if (uso.length > 4) break; }
+    for (const x of uso) {
+      const e = pts.filter(i => i % cel.w <= x), d = pts.filter(i => i % cel.w > x); if (e.length < 25 || d.length < 25) continue;
+      for (const p of opcoes(e, cel, prof + 1)) for (const q of opcoes(d, cel, prof + 1)) if (p.length + q.length < 4) out.push([...p, ...q].map(z => ({ ...z, sep: 1 })));
+    }
+    return out;
+  }
+  // escolhe, para a célula toda, a leitura mais provável que forme uma glicemia possível
+  function numero(cs, cel) {
+    let L = [{ ds: [], s: 0 }];
+    for (const c of cs) { const op = opcoes(c.p, cel), n = []; for (const l of L) for (const o of op) if (l.ds.length + o.length <= 4) n.push({ ds: [...l.ds, ...o], s: l.s + o.reduce((t, z) => t + Math.log(z.p + 1e-6), 0) + (o.length > 1 ? Math.log(.12) * (o.length - 1) : 0) }); L = n.sort((p, q) => q.s - p.s).slice(0, 40); }
+    const val = l => Number(l.ds.map(z => z.d).join('')), bom = l => (l.ds.length === 2 || l.ds.length === 3) && val(l) >= 40 && val(l) <= 400;
+    const B = L.filter(bom); if (!B.length) return null;
+    const m = B[0], riv = L.find(l => l !== m && val(l) !== val(m)), peso = riv ? 1 / (1 + Math.exp(riv.s - m.s)) : 1;
+    return { v: val(m), conf: Math.min(...m.ds.map(z => z.p)) * peso * (m.ds.some(z => z.sep) ? .93 : 1) };
+  }
+  function celula(T, x0, y0, x1, y1) {
+    // ajusta a célula às linhas impressas mais próximas e corta por dentro delas
+    const a = y0 + 12, b = y1 - 12, c = x0 + 14, e = x1 - 14;
+    let [l, fl] = linha(T, 1, x0, a - 8, b + 8, 14), [r, fr] = linha(T, 1, x1, a - 8, b + 8, 14), [t, ft] = linha(T, 0, y0, c, e, 12), [m, fm] = linha(T, 0, y1, c, e, 12);
+    l = (fl > .6 ? l : x0) + 4; r = (fr > .6 ? r : x1) - 3; t = (ft > .6 ? t : y0) + 4; m = (fm > .6 ? m : y1) - 3;
+    const w = r - l, h = m - t, d = new Float32Array(w * h); let mx = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = T.d[Math.max(0, Math.min(T.h - 1, y + t)) * T.w + Math.max(0, Math.min(T.w - 1, x + l))]; d[y * w + x] = v; if (x > 5 && x < w - 5 && y > 4 && y < h - 4) mx = Math.max(mx, v); }
+    const cel = { w, h, d }; if (mx < .16) return { v: null, conf: 1, vazia: true };
+    const ord = []; for (let i = 0; i < d.length; i++) if (d[i] > .1) ord.push(d[i]); ord.sort((p, q) => q - p);
+    const forte = ord[Math.min(ord.length - 1, Math.round(w * h * .012))] || mx, lim = Math.max(.1, forte * .42);
+    const lab = new Int32Array(w * h), comps = [];
+    for (let i = 0; i < d.length; i++) if (d[i] > lim && !lab[i]) {
+      const p = [i], k = comps.length + 1; lab[i] = k; for (let z = 0; z < p.length; z++) { const x = p[z] % w, y = p[z] / w | 0; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const X = x + dx, Y = y + dy, j = Y * w + X; if (X >= 0 && X < w && Y >= 0 && Y < h && d[j] > lim && !lab[j]) { lab[j] = k; p.push(j); } } }
+      let a0 = 1e9, a1 = -1, b0 = 1e9, b1 = -1; for (const q of p) { const x = q % w, y = q / w | 0; a0 = Math.min(a0, x); a1 = Math.max(a1, x); b0 = Math.min(b0, y); b1 = Math.max(b1, y); }
+      comps.push({ p, a0, a1, b0, b1, w: a1 - a0 + 1, h: b1 - b0 + 1 });
+    }
+    const HM = Math.max(0, ...comps.filter(q => q.p.length > 30).map(q => q.h));
+    let cs = comps.filter(q => {
+      if (q.p.length < 12) return false;
+      const borda = q.a0 <= 1 || q.a1 >= w - 2 || q.b0 <= 1 || q.b1 >= h - 2;
+      if ((q.a0 <= 3 || q.a1 >= w - 4) && q.w <= 11 && q.h > h * .82) return false;          // resto de linha vertical
+      if ((q.b0 <= 3 || q.b1 >= h - 4) && q.h <= 9 && q.w > w * .5) return false;
+      if (borda && ((q.w <= 6 && (q.a0 <= 1 || q.a1 >= w - 2)) || (q.h <= 6 && (q.b0 <= 1 || q.b1 >= h - 2)) || q.h < HM * .45)) return false;
+      return true;
+    }).sort((p, q) => p.a0 - q.a0);
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {          // pedaços do mesmo algarismo
+      const A = cs[i], B = cs[j], s = Math.min(A.a1, B.a1) - Math.max(A.a0, B.a0) + 1, men = Math.min(A.w, B.w);
+      if (s > men * .5 || (Math.min(A.h, B.h) < HM * .45 && s > -5 && Math.max(A.a1, B.a1) - Math.min(A.a0, B.a0) < HM * .95)) { const p = A.p.concat(B.p), a0 = Math.min(A.a0, B.a0), a1 = Math.max(A.a1, B.a1), b0 = Math.min(A.b0, B.b0), b1 = Math.max(A.b1, B.b1); cs[i] = { p, a0, a1, b0, b1, w: a1 - a0 + 1, h: b1 - b0 + 1 }; cs.splice(j, 1); j = i; }
+    }
+    const sobra = cs.filter(q => q.h < HM * .42 || q.p.length < 30); cs = cs.filter(q => !sobra.includes(q));
+    if (!cs.length || HM < 14) return mx > .3 && HM >= 10 ? { v: null, conf: 0 } : { v: null, conf: 1, vazia: true };
+    // traço fino e alto colado na borda, sobrando algarismo: é linha da tabela
+    let tirou = 1; const alt = cs.map(q => q.h).sort((p, q) => p - q)[cs.length >> 1];
+    for (const q of [cs[0], cs[cs.length - 1]]) if (cs.length > 2 && q.w < 12 && (q.a0 < 9 || q.a1 > w - 10) && (q.h > alt * 1.18 || q.h > h * .8)) { cs = cs.filter(z => z !== q); tirou = .85; }
+    const n = numero(cs, cel); if (!n) return { v: null, conf: 0 };
+    return { v: n.v, conf: n.conf * tirou * (sobra.some(q => q.p.length > 45) ? .7 : 1), lido: n.v };
+  }
+  // im: {w, h, d: cinza 0..255}; cantos na ordem superior esquerdo, superior direito, inferior direito, inferior esquerdo
+  function lerTabela(im, cantos, R, C) {
+    const ret = endireita(im, cantos, R, C), T = tinta(ret), g = grade(T, R, C), cel = [];
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { const k = { r, c, x0: g.X[c], x1: g.X[c + 1], y0: g.Y[r], y1: g.Y[r + 1] }; const g0 = Leitor.grava && (Leitor.grava = []); cel.push({ ...k, ...celula(T, k.x0, k.y0, k.x1, k.y1), bruto: g0 && Leitor.grava }); }
+    return { cel, ret, g };
+  }
+  return { grava: null, carrega, lerTabela, verGrade, homografia, algarismo, LIM: .9 };
+})();
+Leitor.carrega({"c1.weight":[0.004924805614891953,"L5ce9bo7rgz9qjcKf9nU0NnbIPmp9GzYyNEUBOP2GFRLzcrJ3QEX8nPuHAWhMwf9C8y+7KwU+EgVvgU40McmK//7AhP69P+/AuLq2PoTr0i/+7TIOdO4SV4tKfjWR9zBPf3v+jGy5HPExE75IPwfCBT5ARcPBemk0Ad8CwTEo8b65e8bJlo6Lz87Au375ajw"],"c1.bias":[0.0005377863101133211,"2LzLn6Z/w3vqj7Oj6LO6hQ=="],"c2.weight":[0.020409963262362742,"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"],"c2.bias":[0.0035576318192669727,"IAYtLlF/Cv5VJSn47gMQBw0MOL/62YQMFekB8trU8xM="],"c3.weight":[0.015391162061315822,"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"],"c3.bias":[0.006425866461175633,"Hfz+NhwSG+Ra8DU+9B9VQhMXFToWLygkRgsVMyEbci56EQ41DiJ/GDccFwQ3aBEzJ/UpbFf0Nh4MNChGTQdqSw=="],"f.weight":[0.007849103822482852,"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"],"f.bias":[0.007267933192215566,"z3/i/PfMqzEd5N0="]});
 </script>
 <script>
 {
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const CFG = ['peso', 'ig', 'pp', 'ult'], CHK = ['riscoHipo', 'corticoide', 'vomitos', 'dm1', 'extra'], INI = ['ikg', 'iig', 'imj', 'imp'], IC = ['aJ', 'aPC', 'aPA', 'aPJ'];
+const CFG = ['peso', 'ig', 'pp', 'ult', 'basal', 'rap'], CHK = ['riscoHipo', 'corticoide', 'vomitos', 'dm1', 'extra'], INI = ['ikg', 'iig', 'imj', 'imp', 'ibasal', 'irap'], IC = ['aJ', 'aPC', 'aPA', 'aPJ'];
 const vazio = n => Array.from({ length: n }, () => ({ data: '' }));
-const MSG0 = 'Digite as glicemias na tabela. Se quiser, abra a foto do controle para copiar ao lado: ela não sai do seu aparelho.', DOS0 = 'Deixe em branco o que ela não usa. Rápida = Regular, lispro ou asparte.';
-let dias = vazio(7), inc = new Set(), fotos = [], sample = null, podeImg = false, texto = '';
+const MSG0 = 'Abra a foto do controle ou digite direto na tabela. A foto é lida no seu aparelho e não é enviada.', DOS0 = 'Deixe em branco o que ela não usa.';
+let dias = vazio(7), inc = new Set(), fotos = [], sample = null, podeImg = false, texto = '', rec = {};
+const COLF = HOR.map(h => h[0]).filter(h => !'DM'.includes(h));
 
 const comp = [
  ['Primeira escolha', 'Insulina (classe I, nível A)', 'Insulina', 'Concordam. É o ponto mais sólido.'],
@@ -314,6 +528,7 @@ const comp = [
  ['Dose inicial total', '0,3 a 1,0 UI/kg/dia, conforme semana e gravidade (IIa, C)', '0,5 UI/kg/dia', 'A faixa é larga. 0,5 segue razoável quando jejum e refeições estão altos.'],
  ['Alteração isolada', '0,1 a 0,2 UI/kg/dia: NPH à noite, ou rápida só no café', 'Dose e tipo pelo perfil', 'Avanço importante: evita dar 0,5 UI/kg a quem só tem jejum alto.'],
  ['Tipo', 'NPH e Regular ou análogos aprovados (IIa, C); rápidos se o pós for difícil (IIa, B)', 'NPH e Regular; asparte e lispro se hipoglicemia', 'Análogos baixam mais o pós-refeição, mas a metanálise citada não mostrou diferença nos desfechos.'],
+ ['Ultralenta e ultrarrápida', 'Degludeca e fast-asparte: categoria A. Degludeca: 3 a 4 dias entre ajustes. Detemir saiu do mercado', 'Não traz degludeca; chama asparte e lispro de ultrarrápidas', 'Opções válidas, mas os estudos são em diabetes tipo 1. Faltam dados em DMG.'],
  ['Metas', 'Pré 65 a 95; 1 h < 140; 2 h < 120. Se risco de hipoglicemia, jejum 70 a 99', 'Jejum < 95; 1 h < 140; 2 h < 120. Com insulina, jejum > 70 e pós ≥ 100', 'Iguais no teto. Aqui, abaixo de 70 já é alerta, por segurança.'],
  ['Revisão', 'A cada 1 a 2 semanas; semanal após 30 semanas', 'A cada 15 dias até 30 semanas; depois semanal', 'É o intervalo máximo. No início, rever em 3 a 7 dias tende a controlar mais cedo.'],
  ['Metformina', 'Alternativa se insulina inviável; somar se > 2 UI/kg/dia', 'Alternativa; somar se > 100 UI/dia', 'O limite por peso, de 2026, é mais individual. Atenção ao crescimento fetal.'],
@@ -322,15 +537,16 @@ const comp = [
 $('comp').innerHTML = comp.map(r => '<tr>' + r.map((x, i) => `<td>${i ? esc(x) : '<b>' + esc(x) + '</b>'}</td>`).join('') + '</tr>').join('');
 const prot = [['Ben Taub / Baylor (EUA)', 'Mudar cerca de 20% quando metade ou mais das glicemias está fora da meta, só na insulina responsável.'], ['McGill (Canadá), 2013', 'NPH noturna: +1, +2, +4 ou +6 UI conforme o jejum. Rápida: +1 ou +2 UI. Hipoglicemia: −2 UI. A própria paciente ajusta todo dia.'], ['Barcelona, 2026', 'Aumentar 1 a 2 UI em cada dose que precise, ou mais se o controle exigir. Reduzir se jejum < 70 ou pós de 1 h < 110 repetidos.'], ['MEAC-UFC, 2025', 'Começar com 0,5 UI/kg/dia, 50% basal e 50% prandial. Não traz o tamanho do ajuste.']];
 $('prot').innerHTML = prot.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
-$('fontes').innerHTML = [['SBD 2026: tratamento farmacológico do diabetes na gestação', 'https://diretriz.diabetes.org.br/tratamento-farmacologico-do-diabetes-na-gestacao/'], ['SBD 2026: planejamento, metas e monitorização', 'https://diretriz.diabetes.org.br/planejamento-metas-e-monitorizacao-do-diabetes-durante-a-gestacao/'], ['OPAS, Ministério da Saúde, FEBRASGO e SBD, 2019', 'https://diabetes.org.br/wp-content/uploads/2021/06/Consenso_Brasileiro_Manejo_DMG_2019.pdf'], ['MEAC-UFC: protocolo de diabetes, versão 7, 2025', 'https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/ch-ufc/acesso-a-informacao/protocolos-e-pops/protocolos-meac/maternidade-escola-assis-chateaubriand/obstetricia/pro-obs-007-r4-diabetes-mellitus-2.pdf/@@download/file/1000'], ['Medicina Fetal Barcelona: diabetes gestacional', 'https://fetalmedicinebarcelona.org/files/protocolos/es/patolog%C3%ADa_materna/Diabetes%20gestacional.pdf'], ['Ben Taub / Baylor: diabetes in pregnancy', 'https://www.bcm.edu/sites/default/files/diabetes-in-pregnancy-for-ben-taub-patients.pdf'], ['McGill: ajuste diário da insulina', 'https://www.mcgill.ca/obgyn/files/obgyn/4.insulinadjustmenten_0.pdf'], ['ADA 2026, capítulo 9 (4 UI para iniciar a rápida; adultos fora da gestação)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185/']].map(f => `<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('');
+$('fontes').innerHTML = [['SBD 2026: tratamento farmacológico do diabetes na gestação', 'https://diretriz.diabetes.org.br/tratamento-farmacologico-do-diabetes-na-gestacao/'], ['SBD 2026: planejamento, metas e monitorização', 'https://diretriz.diabetes.org.br/planejamento-metas-e-monitorizacao-do-diabetes-durante-a-gestacao/'], ['OPAS, Ministério da Saúde, FEBRASGO e SBD, 2019', 'https://diabetes.org.br/wp-content/uploads/2021/06/Consenso_Brasileiro_Manejo_DMG_2019.pdf'], ['MEAC-UFC: protocolo de diabetes, versão 7, 2025', 'https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/ch-ufc/acesso-a-informacao/protocolos-e-pops/protocolos-meac/maternidade-escola-assis-chateaubriand/obstetricia/pro-obs-007-r4-diabetes-mellitus-2.pdf/@@download/file/1000'], ['Medicina Fetal Barcelona: diabetes gestacional', 'https://fetalmedicinebarcelona.org/files/protocolos/es/patolog%C3%ADa_materna/Diabetes%20gestacional.pdf'], ['Ben Taub / Baylor: diabetes in pregnancy', 'https://www.bcm.edu/sites/default/files/diabetes-in-pregnancy-for-ben-taub-patients.pdf'], ['McGill: ajuste diário da insulina', 'https://www.mcgill.ca/obgyn/files/obgyn/4.insulinadjustmenten_0.pdf'], ['Bula da Fiasp (fast-asparte), Novo Nordisk', 'https://www.novonordisk.com.br/content/dam/nncorp/br/pt/pdfs/bulas/patient/Fiasp%20Penfill_Bula%20Paciente.pdf'], ['ADA 2026, capítulo 9 (4 UI para iniciar a rápida; adultos fora da gestação)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12690185/']].map(f => `<li><a href="${esc(f[1])}">${esc(f[0])}</a></li>`).join('');
 document.querySelectorAll('table.stack').forEach(t => [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = t.tHead.rows[0].cells[i].textContent)));
 
-const ctx = () => ({ peso: +$('peso').value, ig: +$('ig').value, pp: +$('pp').value, riscoHipo: $('riscoHipo').checked, corticoide: $('corticoide').checked, vomitos: $('vomitos').checked, dm1: $('dm1').checked });
+const ctx = () => ({ basal: $('basal').value, rap: $('rap').value, peso: +$('peso').value, ig: +$('ig').value, pp: +$('pp').value, riscoHipo: $('riscoHipo').checked, corticoide: $('corticoide').checked, vomitos: $('vomitos').checked, dm1: $('dm1').checked });
 const cls = (h, v) => !Number.isFinite(v) ? '' : v < 70 ? 'lo' : alto(v, metas(ctx())[h]) ? 'hi' : '';
 const cols = () => HOR.filter(([h]) => !'DM'.includes(h) || $('extra').checked || dias.some(d => Number.isFinite(d[h])));
 function grade() {
   const C = cols();
-  $('grade').innerHTML = '<thead><tr><th>Dia</th>' + C.map(c => `<th>${c[1]}</th>`).join('') + '</tr></thead><tbody>' + dias.map((d, i) => `<tr><td><input class="dt" type="text" id="d-${i}" aria-label="Data, linha ${i + 1}" value="${esc(d.data)}" placeholder="dia ${i + 1}"></td>` + C.map(([h, n]) => `<td><input type="text" inputmode="numeric" maxlength="3" id="g-${i}-${h}" aria-label="${n}, linha ${i + 1}" class="${cls(h, d[h])} ${inc.has(i + h) ? 'inc' : ''}" value="${Number.isFinite(d[h]) ? d[h] : ''}"></td>`).join('') + '</tr>').join('') + '</tbody>';
+  $('grade').className = Object.keys(rec).length ? 'rec' : '';
+  $('grade').innerHTML = '<thead><tr><th>Dia</th>' + C.map(c => `<th>${c[1]}</th>`).join('') + '</tr></thead><tbody>' + dias.map((d, i) => `<tr><td><input class="dt" type="text" id="d-${i}" aria-label="Data, linha ${i + 1}" value="${esc(d.data)}" placeholder="dia ${i + 1}"></td>` + C.map(([h, n]) => `<td>${rec[i + h] ? `<img src="${rec[i + h]}" alt="Recorte da foto: ${n}, linha ${i + 1}">` : ''}<input type="text" inputmode="numeric" maxlength="3" id="g-${i}-${h}" aria-label="${n}, linha ${i + 1}" class="${cls(h, d[h])} ${inc.has(i + h) ? 'inc' : ''}" value="${Number.isFinite(d[h]) ? d[h] : ''}"></td>`).join('') + '</tr>').join('') + '</tbody>';
 }
 const velho = () => { if ($('res').innerHTML) $('res').innerHTML = '<p class="mut">Algo mudou. Calcule de novo.</p>'; };
 $('grade').addEventListener('input', e => {
@@ -340,10 +556,13 @@ $('grade').addEventListener('input', e => {
   inc.delete(i + p[2]); e.target.className = cls(p[2], dias[i][p[2]]);
 });
 $('mais').onclick = () => { dias.push({ data: '' }); grade(); };
-for (const i of [...CFG, ...CHK, ...DOSES.map(d => d[0])]) $(i).addEventListener('input', () => { velho(); if (['pp', 'riscoHipo', 'extra'].includes(i)) grade(); });
+for (const i of [...CFG, ...CHK, ...DOSES.map(d => d[0])]) $(i).addEventListener('input', () => { velho(); if (['pp', 'riscoHipo', 'extra'].includes(i)) grade(); if (i === 'basal' || i === 'rap') insulinas(); });
 $('conf').addEventListener('input', velho);
 
-function zera() { dias = vazio(7); inc.clear(); for (const i of ['peso', 'ig', ...DOSES.map(d => d[0])]) $(i).value = ''; for (const i of CHK) $(i).checked = false; $('conf').checked = false; $('pp').value = '1'; $('ult').value = '7'; $('res').innerHTML = ''; $('dfoto').textContent = DOS0; }
+function insulinas() {
+  const u = umaVez(ctx()); $('lnph').hidden = u; $('lbl').hidden = !u; $('nbl').textContent = BASAL[$('basal').value]; $('nrap').textContent = RAP[$('rap').value][0];
+}
+function zera() { dias = vazio(7); rec = {}; $('basal').value = 'nph'; $('rap').value = 'regular'; insulinas(); inc.clear(); for (const i of ['peso', 'ig', ...DOSES.map(d => d[0])]) $(i).value = ''; for (const i of CHK) $(i).checked = false; $('conf').checked = false; $('pp').value = '1'; $('ult').value = '7'; $('res').innerHTML = ''; $('dfoto').textContent = DOS0; }
 $('limpar').onclick = () => { zera(); fotos = []; desenhaFotos(); $('fmsg').textContent = MSG0; grade(); };
 $('exemplo').onclick = () => {
   zera(); fotos = []; desenhaFotos();
@@ -353,26 +572,77 @@ $('exemplo').onclick = () => {
   $('fmsg').textContent = 'Exemplo fictício. Toque em Limpar tudo antes de usar com uma paciente.'; grade(); calcular();
 };
 
-const PRONTA = 'Cubra o nome da paciente com a barra e toque em Ler números da foto. A imagem vai para o Claude fazer a leitura.';
-function desenha(f) { const c = f.cv, x = c.getContext('2d'); x.drawImage(f.bmp, 0, 0, c.width, c.height); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height * f.topo / 100); }
+const PRONTA = 'Arraste os 4 círculos até os cantos da tabela, só na parte das glicemias: sem o cabeçalho e sem a coluna dos dias. Depois toque em Ler números.';
+function pinta(f) {
+  const c = f.cv, x = c.getContext('2d'); x.drawImage(f.base, 0, 0); if (f.topo) { x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height * f.topo / 100); }
+  if (f.limpo) return; const e = c.width / 500; x.lineWidth = Math.max(1.5, 1.6 * e);
+  if (f.linhas) { x.strokeStyle = '#d6007f'; for (const [p, q] of f.linhas) { x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.stroke(); } }
+  else { x.strokeStyle = '#d6007f'; x.beginPath(); f.q.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); x.stroke(); }
+}
+const tam = () => [Math.max(1, Math.min(31, Math.round(+$('flin').value) || 7)), Math.max(1, HOR.filter(([h]) => $('c' + h).checked).length)];
+function cinza(f) { if (!f.im) { const d = f.base.getContext('2d').getImageData(0, 0, f.base.width, f.base.height).data, g = new Uint8Array(d.length / 4); for (let i = 0; i < g.length; i++) g[i] = d[4 * i] * .299 + d[4 * i + 1] * .587 + d[4 * i + 2] * .114; f.im = { w: f.base.width, h: f.base.height, d: g }; } return f.im; }
+function marca(f) {                                        // mostra onde as linhas da tabela foram achadas
+  try { const g = Leitor.verGrade(cinza(f), f.q, ...tam()); f.linhas = g.linhas; f.achou = g.achou; } catch { f.linhas = null; }
+  pinta(f); $('gmsg').textContent = fotos.every(z => z.achou) ? 'Linhas da tabela encontradas. Veja se elas batem com a foto.' : 'Não achei todas as linhas impressas: confira os cantos, o número de dias e as colunas. Se as linhas rosa não baterem com a foto, a leitura vai errar.';
+}
+function base(bmp, giro) {
+  const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k), c = document.createElement('canvas'), v = giro % 2; c.width = v ? h : w; c.height = v ? w : h;
+  const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(giro * Math.PI / 2); x.drawImage(bmp, -w / 2, -h / 2, w, h); return c;
+}
+function prepara(f) { f.base = base(f.bmp, f.giro); f.cv.width = f.base.width; f.cv.height = f.base.height; f.im = null; f.linhas = null; f.achou = false; const w = f.base.width, h = f.base.height; f.q = [[w * .18, h * .25], [w * .92, h * .25], [w * .92, h * .85], [w * .18, h * .85]]; }
 function desenhaFotos() {
-  $('fotos').innerHTML = ''; $('duo').className = fotos.length ? 'duo' : '';
+  $('fotos').innerHTML = ''; $('duo').className = fotos.length ? 'duo' : ''; $('folha').hidden = !fotos.length; $('gmsg').textContent = '';
   fotos.forEach((f, i) => {
-    const l = document.createElement('label'), r = document.createElement('input'); l.textContent = 'Cobrir o topo (nome da paciente)';
-    Object.assign(r, { type: 'range', min: 0, max: 60, value: f.topo, id: 'topo' + i }); r.style.width = '100%'; r.oninput = () => { f.topo = +r.value; desenha(f); };
-    l.append(r); f.cv.setAttribute('role', 'img'); f.cv.setAttribute('aria-label', 'Foto do controle ' + (i + 1)); $('fotos').append(l, f.cv); desenha(f);
+    const cx = document.createElement('div'), g = document.createElement('button'); cx.className = 'quadro'; f.cv.setAttribute('role', 'img'); f.cv.setAttribute('aria-label', 'Foto do controle ' + (i + 1)); cx.append(f.cv);
+    const lupa = document.createElement('canvas'); lupa.className = 'lupa'; lupa.width = lupa.height = 240; lupa.hidden = true; cx.append(lupa);
+    const alcas = ['superior esquerdo', 'superior direito', 'inferior direito', 'inferior esquerdo'].map((n, j) => {
+      const b = document.createElement('button'); b.className = 'alca'; b.type = 'button'; b.setAttribute('aria-label', 'Canto ' + n + ' da tabela; use as setas para mover');
+      const por = () => { b.style.left = f.q[j][0] / f.cv.width * 100 + '%'; b.style.top = f.q[j][1] / f.cv.height * 100 + '%'; };
+      const vai = (x, y) => { f.q[j] = [Math.max(0, Math.min(f.cv.width, x)), Math.max(0, Math.min(f.cv.height, y))]; f.linhas = null; f.achou = false; por(); pinta(f); };
+      const mostra = () => { const r = f.cv.width / 9, x = lupa.getContext('2d'); lupa.hidden = false; lupa.style.left = j === 0 || j === 3 ? 'auto' : '8px'; lupa.style.right = j === 0 || j === 3 ? '8px' : 'auto'; x.fillStyle = '#777'; x.fillRect(0, 0, 240, 240); x.drawImage(f.cv, f.q[j][0] - r / 2, f.q[j][1] - r / 2, r, r, 0, 0, 240, 240); x.strokeStyle = '#d6007f'; x.lineWidth = 2; x.beginPath(); x.moveTo(120, 90); x.lineTo(120, 150); x.moveTo(90, 120); x.lineTo(150, 120); x.stroke(); };
+      let d = null;
+      b.onpointerdown = e => { b.setPointerCapture(e.pointerId); d = [e.clientX, e.clientY, ...f.q[j]]; mostra(); e.preventDefault(); b.focus(); };
+      b.onpointermove = e => { if (!d) return; const k = f.cv.width / f.cv.getBoundingClientRect().width; vai(d[2] + (e.clientX - d[0]) * k, d[3] + (e.clientY - d[1]) * k); mostra(); };
+      b.onpointerup = b.onpointercancel = () => { if (!d) return; d = null; lupa.hidden = true; marca(f); };
+      b.onkeydown = e => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!m) return; e.preventDefault(); const p = f.cv.width / (e.shiftKey ? 60 : 400); vai(f.q[j][0] + m[0] * p, f.q[j][1] + m[1] * p); clearTimeout(f.t); f.t = setTimeout(() => marca(f), 400); };
+      por(); return b;
+    }); cx.append(...alcas);
+    g.type = 'button'; g.textContent = 'Girar foto'; g.onclick = () => { f.giro = (f.giro + 1) % 4; prepara(f); desenhaFotos(); };
+    $('fotos').append(cx, g);
+    if (podeImg) { const l = document.createElement('label'), r = document.createElement('input'); l.textContent = 'Para ler com o Claude, cubra o topo (nome da paciente)'; Object.assign(r, { type: 'range', min: 0, max: 60, value: f.topo, id: 'topo' + i }); r.style.width = '100%'; r.oninput = () => { f.topo = +r.value; pinta(f); }; l.append(r); $('fotos').append(l); }
+    pinta(f);
   });
   $('ler').hidden = !(fotos.length && podeImg);
 }
 $('arq').onchange = async e => {
   const fs = [...e.target.files].slice(0, 4); e.target.value = ''; if (!fs.length) return;
   zera(); fotos = []; let erro = false;
-  for (const a of fs) try {
-    const bmp = await createImageBitmap(a), k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
-    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k); fotos.push({ bmp, cv, topo: 0 });
-  } catch { erro = true; }
+  for (const a of fs) try { const f = { bmp: await createImageBitmap(a), giro: 0, topo: 0, cv: document.createElement('canvas') }; prepara(f); fotos.push(f); } catch { erro = true; }
   desenhaFotos(); grade();
-  $('fmsg').textContent = (erro ? 'Não consegui abrir uma das imagens: use JPG ou PNG. ' : '') + (!fotos.length ? '' : podeImg ? PRONTA : 'Digite os números olhando a foto. Ela não sai do seu aparelho.');
+  $('fmsg').textContent = (erro ? 'Não consegui abrir uma das imagens: use JPG ou PNG. ' : '') + (fotos.length ? PRONTA : '');
+};
+for (const i of ['flin', ...HOR.map(([h]) => 'c' + h)]) $(i).addEventListener('input', () => fotos.forEach(f => { if (f.linhas) marca(f); }));
+$('local').onclick = async () => {
+  const b = $('local'), col = HOR.map(([h]) => h).filter(h => $('c' + h).checked), [R] = tam();
+  if (!col.length) { $('fmsg').textContent = 'Marque quais colunas a folha tem.'; return; }
+  b.disabled = true; b.textContent = 'Lendo…'; await new Promise(r => setTimeout(r, 40));
+  try {
+    const nd = [], ni = new Set(), nr = {}; let tot = 0;
+    for (const f of fotos) {
+      const { cel, ret } = Leitor.lerTabela(cinza(f), f.q, R, col.length), p = nd.length; marca(f);
+      for (let r = 0; r < R; r++) nd.push({ data: '' });
+      const c = document.createElement('canvas'), x = c.getContext('2d');
+      for (const z of cel) {
+        if (z.vazia) continue; const h = col[z.c], k = (p + z.r) + h; if (z.v != null) { nd[p + z.r][h] = z.v; tot++; } if (z.conf < Leitor.LIM || z.v == null || z.v < 55 || z.v > 250) ni.add(k);
+        c.width = z.x1 - z.x0; c.height = z.y1 - z.y0; const m = x.createImageData(c.width, c.height); for (let u = 0; u < c.height; u++) for (let v = 0; v < c.width; v++) { const q = ret.d[(z.y0 + u) * ret.w + z.x0 + v], j = 4 * (u * c.width + v); m.data[j] = m.data[j + 1] = m.data[j + 2] = q; m.data[j + 3] = 255; } x.putImageData(m, 0, 0); nr[k] = c.toDataURL('image/jpeg', .8);
+      }
+    }
+    if (!Object.keys(nr).length) throw 0;
+    while (nd.length > 1 && !HOR.some(([h]) => nr[(nd.length - 1) + h])) nd.pop();
+    dias = nd; inc = ni; rec = nr; $('conf').checked = false; $('res').innerHTML = ''; for (const h of 'DM') if (col.includes(h)) $('extra').checked = true;
+    $('fmsg').textContent = `${tot} valores lidos, ${ni.size} em dúvida (amarelo). Compare cada número com o recorte da foto acima dele.`; grade(); $('grade').scrollIntoView({ block: 'nearest' });
+  } catch { $('fmsg').textContent = 'Não achei números nessa área. Confira os cantos, o número de dias e as colunas, ou digite na tabela.'; }
+  b.disabled = false; b.textContent = 'Ler números';
 };
 const PEDIDO = '';
 function recebe(j) {
@@ -387,23 +657,25 @@ function recebe(j) {
     if (duv.length || HOR.some(([h]) => o[h])) { duv.forEach(h => ni.add(nd.length + h)); nd.push(o); }
   }
   if (!tot) throw { code: 'vazio' };
-  dias = nd; inc = ni; if (j.pp === 2 || j.pp === 1) $('pp').value = String(j.pp); $('conf').checked = false; $('res').innerHTML = '';
+  dias = nd; inc = ni; rec = {}; if (j.pp === 2 || j.pp === 1) $('pp').value = String(j.pp); $('conf').checked = false; $('res').innerHTML = '';
   if (j.doses) $('dfoto').textContent = 'Escrito na folha: ' + String(j.doses).slice(0, 300) + '. Confira e digite abaixo.';
   $('fmsg').textContent = `${tot} valores lidos em ${nd.length} dias, ${ni.size} em dúvida. Confira cada número com a foto.`; grade();
 }
 window.__recebe = recebe;
 $('ler').onclick = async () => {
+  fotos.forEach(f => { f.limpo = true; pinta(f); f.limpo = false; });
   const b = $('ler'); b.disabled = true; b.textContent = 'Lendo…'; $('fmsg').textContent = 'Lendo a foto. Pode levar até um minuto.';
   try {
     const images = await Promise.all(fotos.map(f => new Promise(r => f.cv.toBlob(r, 'image/jpeg', .9))));
     recebe(await sample.json(PEDIDO, { images, modelTier: 'complex', cache: false }));
   } catch (e) { $('fmsg').textContent = e?.code === 'rate_limited' ? 'Limite de uso atingido. Tente mais tarde ou digite os números.' : e?.code === 'not_granted' ? 'A leitura não foi autorizada. Digite os números.' : 'Não consegui ler a foto. Tente outra mais nítida, de frente e sem sombra, ou digite.'; }
-  b.disabled = false; b.textContent = 'Ler números da foto';
+  fotos.forEach(pinta); b.disabled = false; b.textContent = 'Ler com o Claude';
 };
 
+const criterios = (c, aberto) => `<details${aberto ? ' open' : ''}><summary>${c.length > 1 ? 'Critérios aplicados' : 'Critério aplicado'}</summary><ol class="cr">${c.map(x => `<li><b>${esc(x[0])}.</b><span>${esc(min1(x[1]).replace(/\.$/, ''))}.</span><small>Fonte: ${esc(x[2])}.</small></li>`).join('')}</ol></details>`;
 function calcular() {
   const R = $('res'), d = {}; for (const [k] of DOSES) d[k] = Math.max(0, Math.round(+$(k).value || 0));
-  if (!$('conf').checked) { R.innerHTML = '<p class="av">Marque que conferiu os números antes de calcular.</p>'; return; }
+  if (!$('conf').checked) { R.innerHTML = '<p class="av">Marque que conferiu os números com a foto antes de calcular.</p>'; return; }
   if (inc.size) { R.innerHTML = `<p class="av">Há ${inc.size} ${inc.size > 1 ? 'valores' : 'valor'} em dúvida (amarelo). Corrija na tabela ou confirme.</p><button id="okinc">Confirmo os amarelos como estão</button>`; $('okinc').onclick = () => { inc.clear(); grade(); calcular(); }; return; }
   const us = dias.filter(x => HOR.some(([h]) => Number.isFinite(x[h]))).slice(-$('ult').value), c = ctx(), r = ajustar(us, d, c);
   let h = '<h2>Resultado</h2>' + r.bloq.map(x => `<p class="av grave">${esc(x)}</p>`).join('') + r.avisos.map(a => `<p class="av ${a[0]}">${esc(a[1])}</p>`).join('');
@@ -414,16 +686,16 @@ function calcular() {
   } else if (!r.bloq.length) {
     const mud = r.itens.filter(i => i.dif);
     h += `<p class="chave"><b>${mud.length ? `Mudar ${mud.length} ${mud.length > 1 ? 'doses' : 'dose'}.` : 'Manter as doses.'}</b> Total: ${r.tdd} → ${r.tddN} UI/dia (${(r.tddN / c.peso).toFixed(2).replace('.', ',')} UI/kg). Análise de ${us.length} ${us.length > 1 ? 'dias' : 'dia'}.</p>`;
-    h += r.itens.map(i => `<div class="dr"><div><b>${NOMED[i.k]}</b><div class="num ${i.dif > 0 ? 'up' : i.dif < 0 ? 'dn' : 'eq'}">${i.dif ? `${i.de} → ${i.para} UI` : i.de ? `${i.de} UI` : 'Não iniciar'}<small>${i.inicio ? 'dose nova' : i.dif > 0 ? `aumentar ${i.dif}` : i.dif < 0 ? `reduzir ${-i.dif}` : i.seg ? 'não subir ainda' : 'manter'}</small></div></div><ul>${i.pq.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+    h += r.itens.map(i => `<div class="dr"><div><b>${esc(i.nome)}</b><div class="num ${i.dif > 0 ? 'up' : i.dif < 0 ? 'dn' : 'eq'}">${i.dif ? `${i.de} → ${i.para} UI` : i.de ? `${i.de} UI` : 'Não iniciar'}<small>${i.inicio ? 'dose nova' : i.dif > 0 ? `aumentar ${i.dif}` : i.dif < 0 ? `reduzir ${-i.dif}` : i.seg ? 'não subir ainda' : 'manter'}</small></div></div><div>${i.pq.map(p => `<p>${esc(p)}</p>`).join('')}${criterios(i.crit, i.dif || i.seg)}</div></div>`).join('');
     if (r.notas.length) h += '<h3>Outras observações</h3><ul>' + r.notas.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
-    texto = `Ajuste de insulina (DMG${c.ig ? ', ' + c.ig + ' semanas' : ''}, ${c.peso} kg), ${us.length} dias analisados.\n` + (mud.length ? mud.map(i => `- ${NOMED[i.k]}: ${i.de} → ${i.para} UI. ${i.pq[0]}`).join('\n') : 'Doses mantidas.') + `\nEsquema: ${DOSES.filter(([k]) => r.n[k]).map(([k, n]) => `${n}: ${r.n[k]} UI`).join('; ')}. Total ${r.tddN} UI/dia.`;
+    texto = `Ajuste de insulina (DMG${c.ig ? ', ' + c.ig + ' semanas' : ''}, ${c.peso} kg), ${us.length} dias analisados.\n` + (mud.length ? mud.map(i => `- ${i.nome}: ${i.de} → ${i.para} UI. ${i.pq[0]}${(x => x ? ' Cálculo: ' + x[1] + '.' : '')(i.crit.find(x => / = /.test(x[1])))}`).join('\n') : 'Doses mantidas.') + `\nEsquema: ${DOSES.filter(([k]) => r.n[k]).map(([k]) => `${nomeDose(k, c)}: ${r.n[k]} UI`).join('; ')}. Total ${r.tddN} UI/dia.`;
     h += '<div class="row"><button id="cop">Copiar para o prontuário</button></div><p class="mut">Sugestão para decisão médica. Rever em 3 a 7 dias, antes se houver glicemia abaixo de 70.</p>';
   }
   if (us.length) h += '<h3>Resumo por horário</h3><div class="scroll"><table><thead><tr><th>Horário</th><th>Média</th><th>Mín. a máx.</th><th>Acima</th><th>&lt; 70</th></tr></thead><tbody>' + HOR.filter(([x]) => r.S[x].n).map(([x, n]) => { const s = r.S[x]; return `<tr><td>${n}</td><td><b class="${s.st.startsWith('alto') ? 'up' : s.st.startsWith('hipo') ? 'dn' : ''}">${Math.round(s.media)}</b></td><td>${s.min} a ${s.max}</td><td>${s.acima} de ${s.n}</td><td>${s.h70}</td></tr>`; }).join('') + '</tbody></table></div>';
   R.innerHTML = h;
   if ($('cop')) $('cop').onclick = async e => { try { await navigator.clipboard.writeText(texto); e.target.textContent = 'Copiado'; } catch { e.target.textContent = 'Não deu para copiar'; } };
   if ($('vai')) $('vai').onclick = () => {
-    $('ikg').value = c.peso || ''; $('iig').value = c.ig || ''; $('imj').value = r.S.J.n ? Math.round(r.S.J.media) : '';
+    $('ibasal').value = c.basal; $('irap').value = c.rap; $('ikg').value = c.peso || ''; $('iig').value = c.ig || ''; $('imj').value = r.S.J.n ? Math.round(r.S.J.media) : '';
     $('imp').value = Math.round(Math.max(...['PC', 'PA', 'PJ'].map(x => r.S[x].media || 0))) || '';
     for (const x of ['J', 'PC', 'PA', 'PJ']) $('a' + x).checked = r.padrao.includes(x); calcIni(); location.hash = 'iniciar'; rota('iniciar');
   };
@@ -432,11 +704,11 @@ function calcular() {
 $('calc').onclick = calcular;
 
 function calcIni() {
-  const c = { peso: +$('ikg').value, ig: +$('iig').value, mj: +$('imj').value, mp: +$('imp').value }, a = { J: $('aJ').checked, PC: $('aPC').checked, PA: $('aPA').checked, PJ: $('aPJ').checked }, O = $('ires');
+  const c = { basal: $('ibasal').value, rap: $('irap').value, peso: +$('ikg').value, ig: +$('iig').value, mj: +$('imj').value, mp: +$('imp').value }, a = { J: $('aJ').checked, PC: $('aPC').checked, PA: $('aPA').checked, PJ: $('aPJ').checked }, O = $('ires');
   if (!c.peso || !c.ig || !Object.values(a).some(Boolean)) { O.innerHTML = '<p class="mut">Preencha peso, semanas e pelo menos um horário.</p>'; return; }
   if ((a.J && !c.mj) || ((a.PC || a.PA || a.PJ) && !c.mp)) { O.innerHTML = '<p class="mut">Informe a média dos horários marcados: ela define a faixa da dose.</p>'; return; }
   const r = iniciar(c, a);
-  O.innerHTML = `<h2>${esc(r.tipo)}</h2>` + (c.mj >= 126 ? '<p class="av">Jejum médio de 126 ou mais: confirme se não é diabetes prévio à gestação (HbA1c).</p>' : '') + (c.mp >= 200 ? '<p class="av grave">Média após refeição de 200 ou mais: avalie hoje e afaste cetose e diabetes prévio.</p>' : '') + `<p class="chave"><b>Total: ${r.total} UI/dia</b> (${r.porKg.toFixed(2).replace('.', ',')} UI/kg)</p>` + DOSES.filter(([k]) => r.d[k]).map(([k, n]) => `<div class="dr"><div><b>${n}</b><div class="num nv">${r.d[k]} UI</div></div><p>${esc(PQ[k])}${k[0] === 'r' ? ' Regular: 30 a 40 min antes. Asparte ou lispro: até 15 min antes.' : ''}</p></div>`).join('') + '<h3>Por que essa dose</h3><ul>' + r.pq.map(x => `<li>${esc(x)}</li>`).join('') + '<li>Doses arredondadas para baixo. Rever em 3 a 7 dias, com 6 medidas por dia.</li></ul>';
+  O.innerHTML = `<h2>${esc(r.tipo)}</h2>` + (c.mj >= 126 ? '<p class="av">Jejum médio de 126 ou mais: confirme se não é diabetes prévio à gestação (HbA1c).</p>' : '') + (c.mp >= 200 ? '<p class="av grave">Média após refeição de 200 ou mais: avalie hoje e afaste cetose e diabetes prévio.</p>' : '') + `<p class="chave"><b>Total: ${r.total} UI/dia</b> (${r.porKg.toFixed(2).replace('.', ',')} UI/kg)</p>` + DOSES.filter(([k]) => r.d[k]).map(([k]) => `<div class="dr"><div><b>${esc(nomeDose(k, c))}</b><div class="num nv">${r.d[k]} UI</div></div><p>${esc(PQ[k])}${REF[k] ? ' ' + min1(RAP[c.rap][1]) + '.' : k === 'bl' ? ' Aplicar todo dia no mesmo horário.' : ''}</p></div>`).join('') + '<h3>Por que essa dose</h3>' + criterios(r.crit, true) + `<p>Doses arredondadas para baixo. Rever em ${lenta(c) ? '4 a 7' : '3 a 7'} dias, com 6 medidas por dia.${lenta(c) ? ' Como é ultralenta, espere 3 a 4 dias entre ajustes.' : ''}</p>` + (c.basal === 'longa' || c.basal === 'u300' ? '<p class="av">Glargina é categoria C na gestação. A SBD pede cautela, esclarecimento e concordância da paciente.</p>' : '');
 }
 for (const i of [...INI, ...IC]) $(i).addEventListener('input', calcIni);
 
@@ -447,12 +719,12 @@ document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () =
 
 const ids = [...CFG, ...INI, ...DOSES.map(d => d[0])], cks = [...CHK, ...IC, 'conf'];
 const guarda = () => ({ v: ids.map(i => [i, $(i).value]), k: cks.map(i => [i, $(i).checked]), dias, inc: [...inc] });
-const volta = d => { if (d?.dias) { d.v.forEach(([i, x]) => $(i) && ($(i).value = x)); d.k.forEach(([i, x]) => $(i) && ($(i).checked = x)); dias = d.dias; inc = new Set(d.inc); } grade(); calcIni(); };
+const volta = d => { if (d?.dias) { d.v.forEach(([i, x]) => $(i) && ($(i).value = x)); d.k.forEach(([i, x]) => $(i) && ($(i).checked = x)); dias = d.dias; inc = new Set(d.inc); } insulinas(); grade(); calcIni(); };
 window.claude?.hot?.snapshot(guarda);
-grade(); calcIni();
+insulinas(); grade(); calcIni();
 if (window.claude?.hot?.ready) window.claude.hot.ready(volta); else volta(window.claude?.hot?.data);
 rota();
-(async () => { try { sample = await window.claude?.use?.('sample'); podeImg = !!(sample && (await sample.limits()).images); if (podeImg && fotos.length) { desenhaFotos(); $('fmsg').textContent = PRONTA; } } catch { podeImg = false; } })();
+(async () => { try { sample = await window.claude?.use?.('sample'); podeImg = !!(sample && (await sample.limits()).images); if (podeImg && fotos.length) desenhaFotos(); } catch { podeImg = false; } })();
 }
 
 </script></body></html>
